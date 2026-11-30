@@ -51,12 +51,13 @@ Run `node tools/render.mjs profile` (or `stationery`, `social`, …) to render o
 - SEO is built in: unique titles and descriptions, canonical URLs, Open Graph link previews, `LocalBusiness`/`Service`/`FAQPage`/`BreadcrumbList` structured data, `sitemap.xml` and `robots.txt`.
 - Contact form: it opens WhatsApp or email with the message pre-filled, so nothing is stored on the server. There are also click-to-chat WhatsApp buttons on every page.
 - Security headers for Apache/cPanel (`.htaccess`) and Netlify/Cloudflare Pages (`_headers`).
-- **Deploy:** upload the contents of `website/public/` (including `.htaccess`) to `public_html`. Or connect the repo to Cloudflare Pages or Netlify with build command `python3 website/build.py` and output folder `website/public`. The full steps are in the SEO and Google Setup Guide.
+- **Live:** https://www.i-visionsmart.com (also https://i-visionsmart.com). It is hosted on **Cloudflare Workers static assets**, connected to this GitHub repo. Every push to `main` rebuilds and redeploys automatically: the build command is `python3 website/build.py` and the deploy command is `npx wrangler deploy`. `wrangler.jsonc` holds the config, including both custom domains.
+- **Other hosts:** you can also upload the contents of `website/public/` (including `.htaccess`) to a cPanel host's `public_html`.
 - **Edit:** change files in `website/src/pages/`, then run `python3 website/build.py`.
 
 ## Before printing or publishing
 
-1. **Register `i-visionsmart.com`** if you have not already. It appears on everything. Also consider `ivisionsmart.com` (no hyphen) as a redirect, because people often leave the hyphen out.
+1. **Domain:** `i-visionsmart.com` is registered on Cloudflare and live. Consider also registering `ivisionsmart.com` (no hyphen) as a redirect, because people often leave the hyphen out.
 2. **Business email.** Documents use `hamisubashiru@gmail.com`. Once domain email exists, search and replace it, then rebuild.
 3. **Business hours.** The website contact page shows *Mon–Fri 8:00–17:00, Saturday by appointment*. Confirm or change this in `website/src/pages/contact.html`.
 4. **Support plan response targets** (profile p.22, website `/support-plans/`) are proposed defaults. Confirm them before offering them in contracts.
