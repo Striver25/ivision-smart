@@ -125,7 +125,7 @@ def build():
             body = page_hero(meta.get('crumb', meta['title']), meta.get('hero_eyebrow', ''), meta['hero_title'], meta.get('hero_lead', '')) + '\n' + body
         body = body.replace('{{cta}}', CTA)
         nav_html = ''.join(
-            f'<a href="{href}"{" aria-current=\"page\"" if meta.get("nav") == key else ""}>{label}</a>' for href, label, key in NAV)
+            ('<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if meta.get('nav') == key else '', label)) for href, label, key in NAV)
         ld = [BUSINESS_LD]
         if meta.get('service'):
             ld.append({"@context": "https://schema.org", "@type": "Service", "name": meta['service'], "serviceType": meta['service'],
