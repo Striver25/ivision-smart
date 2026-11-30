@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION social media templates</title>
+<link rel="stylesheet" href="../../shared/tokens.css">
+<style>
+/* Each [data-name] element is exported as a PNG by tools/render.mjs at its exact pixel size.
+   To make a new post: copy a block, change data-name and the text, run: node tools/render.mjs social */
+body{margin:0;padding:30px;background:#7d8796;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;font-family:var(--font-body)}
+[data-name]{position:relative;overflow:hidden;flex:none;color:#fff;background:var(--midnight)}
+.bg{position:absolute;inset:0;background:radial-gradient(900px 600px at 90% 0%,#14417a 0%,transparent 60%),var(--midnight)}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(25,194,242,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(25,194,242,.06) 1px,transparent 1px);background-size:60px 60px}
+.eye{position:absolute;opacity:.09}
+.band{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))}
+.logo{position:absolute}
+.ey{font:600 26px/1.2 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.h{font:800 84px/1.02 var(--font-display);letter-spacing:-.01em;margin:0}
+.h span{color:var(--spark)}
+.p{font:400 34px/1.4 var(--font-body);color:var(--on-dark);margin:0}
+.pill{display:inline-flex;align-items:center;gap:14px;background:var(--spark);color:var(--midnight);font:700 30px/1 var(--font-display);padding:22px 34px;border-radius:18px}
+.foot{position:absolute;display:flex;justify-content:space-between;align-items:center;font:600 26px/1 var(--font-body);color:var(--on-dark)}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:22px;align-items:flex-start;font:500 36px/1.35 var(--font-body);color:#fff;margin-bottom:26px}
+.list li b{flex:none;width:60px;height:60px;border-radius:16px;background:var(--signal);display:flex;align-items:center;justify-content:center;font:800 30px var(--font-display)}
+.light{background:#fff;color:var(--ink)}
+.light .p{color:var(--slate)}
+.light .ey{color:var(--link)}
+.card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:28px;padding:36px}
+</style>
+</head>
+<body>
+
+<!-- ============ OPEN GRAPH / LINK PREVIEW 1200x630 (also used by the website) ============ -->
+<div data-name="og-image-1200x630" style="width:1200px;height:630px">
+  <div class="bg"></div><div class="grid-lines"></div>
+  <img class="eye" src="../../brand/logo/ivision-mark-reversed.svg" style="right:-80px;top:40px;width:640px;opacity:.12" alt="">
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="left:70px;top:60px;height:84px" alt="">
+  <div style="position:absolute;left:70px;top:220px;width:820px">
+    <p class="h" style="font-size:76px">Connected. Secured.<br><span>Supported.</span></p>
+    <p class="p" style="font-size:28px;margin-top:22px">Networking · Cybersecurity · Servers · Smart Home · IoT</p>
+  </div>
+  <div class="foot" style="left:70px;right:70px;bottom:46px;font-size:24px"><span>Kaduna, Nigeria</span><span>www.ivisionsmart.com.ng</span></div>
+  <div class="band" style="height:14px"></div>
+</div>
+
+<!-- ============ FACEBOOK COVER 1640x624 (safe area: centre 1640x480; avoid bottom-left for profile picture) ============ -->
+<div data-name="facebook-cover-1640x624" style="width:1640px;height:624px">
+  <div class="bg"></div><div class="grid-lines"></div>
+  <img class="eye" src="../../brand/logo/ivision-mark-reversed.svg" style="right:60px;top:60px;width:560px;opacity:.16" alt="">
+  <div style="position:absolute;left:520px;top:130px;width:760px">
+    <div class="ey">Networking · Cybersecurity · Smart Homes</div>
+    <p class="h" style="font-size:78px;margin-top:18px">Connected. Secured.<br><span>Supported.</span></p>
+    <p class="p" style="font-size:30px;margin-top:22px">WhatsApp 0803 388 5969 · www.ivisionsmart.com.ng</p>
+  </div>
+  <div class="band" style="height:12px"></div>
+</div>
+
+<!-- ============ LINKEDIN COMPANY COVER 1128x191 ============ -->
+<div data-name="linkedin-cover-1128x191" style="width:1128px;height:191px">
+  <div class="bg"></div><div class="grid-lines" style="background-size:40px 40px"></div>
+  <div style="position:absolute;left:300px;top:44px">
+    <p class="h" style="font-size:40px">Connected. Secured. <span>Supported.</span></p>
+    <p class="p" style="font-size:18px;margin-top:10px">Networks · Cybersecurity · Servers · Smart homes and IoT · Kaduna, Nigeria</p>
+  </div>
+  <img src="../../brand/logo/ivision-mark-reversed.svg" style="position:absolute;right:40px;top:40px;width:150px;opacity:.9" alt="">
+  <div class="band" style="height:6px"></div>
+</div>
+
+<!-- ============ POST 01: brand intro 1080x1080 ============ -->
+<div data-name="post-01-brand-intro" style="width:1080px;height:1080px">
+  <div class="bg"></div><div class="grid-lines"></div>
+  <img class="eye" src="../../brand/logo/ivision-mark-reversed.svg" style="right:-120px;top:120px;width:700px;opacity:.1" alt="">
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="left:80px;top:80px;height:90px" alt="">
+  <div style="position:absolute;left:80px;top:330px;width:880px">
+    <div class="ey">Now serving Kaduna</div>
+    <p class="h" style="margin-top:24px">Your network.<br>Your security.<br><span>One partner.</span></p>
+    <p class="p" style="margin-top:30px">Networking, cybersecurity, servers, smart homes and IoT, designed properly and supported after handover.</p>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:70px"><span class="pill">WhatsApp 0803 388 5969</span><span>ivisionsmart.com.ng</span></div>
+  <div class="band" style="height:16px"></div>
+</div>
+
+<!-- ============ POST 02: Wi-Fi problem 1080x1080 ============ -->
+<div data-name="post-02-wifi-deadzones" style="width:1080px;height:1080px">
+  <div class="bg"></div><div class="grid-lines"></div>
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="left:80px;top:80px;height:70px" alt="">
+  <div style="position:absolute;left:80px;top:260px;width:900px">
+    <div class="ey">Networking</div>
+    <p class="h" style="margin-top:24px">Wi-Fi strong in the parlour,<br><span>dead in the bedroom?</span></p>
+    <p class="p" style="margin-top:30px">One router can't cover every floor. We survey your space and design coverage that reaches every room, with seamless roaming.</p>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:70px"><span class="pill">Book a free Wi-Fi check</span><span>0803 388 5969</span></div>
+  <div class="band" style="height:16px"></div>
+</div>
+
+<!-- ============ POST 03: security tips list 1080x1080 ============ -->
+<div data-name="post-03-security-quick-wins" style="width:1080px;height:1080px">
+  <div class="bg"></div>
+  <div style="position:absolute;left:80px;top:80px;right:80px">
+    <div class="ey">Cybersecurity tips</div>
+    <p class="h" style="font-size:66px;margin:20px 0 50px">5 quick wins to protect<br>your business <span>this week</span></p>
+    <ul class="list">
+      <li><b>1</b>Turn on two-step verification for email and banking</li>
+      <li><b>2</b>Change default passwords on routers and cameras</li>
+      <li><b>3</b>Put guests and CCTV on a separate network</li>
+      <li><b>4</b>Keep an offline backup of important files</li>
+      <li><b>5</b>Call to confirm before paying "new" bank details</li>
+    </ul>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:60px"><img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:60px" alt=""><span>Save this post</span></div>
+  <div class="band" style="height:16px"></div>
+</div>
+
+<!-- ============ POST 04: smart home 1080x1080 (light) ============ -->
+<div data-name="post-04-smart-home-local" class="light" style="width:1080px;height:1080px">
+  <img class="eye" src="../../brand/logo/ivision-mark.svg" style="right:-100px;bottom:120px;width:640px;opacity:.07" alt="">
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal.svg" style="left:80px;top:80px;height:70px" alt="">
+  <div style="position:absolute;left:80px;top:270px;width:900px">
+    <div class="ey">Smart home</div>
+    <p class="h" style="margin-top:24px;color:var(--midnight)">A smart home that still works when <span style="color:var(--spark-ink)">NEPA takes light</span> and the internet drops.</p>
+    <p class="p" style="margin-top:30px">Local-first automation on backup power: lights, locks, scenes and cameras keep running.</p>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:70px;color:var(--slate)"><span class="pill">Plan your smart home</span><span>ivisionsmart.com.ng</span></div>
+  <div class="band" style="height:16px"></div>
+</div>
+
+<!-- ============ POST 05: internet failover 1080x1080 ============ -->
+<div data-name="post-05-internet-failover" style="width:1080px;height:1080px">
+  <div class="bg"></div><div class="grid-lines"></div>
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="left:80px;top:80px;height:70px" alt="">
+  <div style="position:absolute;left:80px;top:250px;width:920px">
+    <div class="ey">Business continuity</div>
+    <p class="h" style="margin-top:24px">Internet down.<br><span>Business still up.</span></p>
+    <p class="p" style="margin-top:30px">Two providers, automatic failover in seconds, and priority for calls and POS payments. No more "network is bad, come back later".</p>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:70px"><span class="pill">Ask about dual-internet</span><span>0803 388 5969</span></div>
+  <div class="band" style="height:16px"></div>
+</div>
+
+<!-- ============ POST 06: process / why us 1080x1080 ============ -->
+<div data-name="post-06-how-we-work" style="width:1080px;height:1080px">
+  <div class="bg"></div>
+  <div style="position:absolute;left:80px;top:80px;right:80px">
+    <div class="ey">How we work</div>
+    <p class="h" style="font-size:66px;margin:20px 0 48px">Done properly. <span>Every time.</span></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
+      <div class="card"><p class="h" style="font-size:40px;color:var(--cyan)">01</p><p class="p" style="color:#fff;font-size:32px;margin-top:10px">Site survey before we quote</p></div>
+      <div class="card"><p class="h" style="font-size:40px;color:var(--cyan)">02</p><p class="p" style="color:#fff;font-size:32px;margin-top:10px">Written design and itemised price</p></div>
+      <div class="card"><p class="h" style="font-size:40px;color:var(--cyan)">03</p><p class="p" style="color:#fff;font-size:32px;margin-top:10px">Neat install, fully tested</p></div>
+      <div class="card"><p class="h" style="font-size:40px;color:var(--spark)">04</p><p class="p" style="color:#fff;font-size:32px;margin-top:10px">Documents and passwords handed to you</p></div>
+    </div>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:60px"><img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:60px" alt=""><span>WhatsApp 0803 388 5969</span></div>
+  <div class="band" style="height:16px"></div>
+</div>
+
+<!-- ============ STORY 01 1080x1920 ============ -->
+<div data-name="story-01-free-consultation" style="width:1080px;height:1920px">
+  <div class="bg"></div><div class="grid-lines"></div>
+  <img class="eye" src="../../brand/logo/ivision-mark-reversed.svg" style="left:90px;top:300px;width:900px;opacity:.14" alt="">
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="left:50%;transform:translateX(-50%);top:200px;height:110px" alt="">
+  <div style="position:absolute;left:90px;right:90px;top:860px;text-align:center">
+    <div class="ey">Free consultation</div>
+    <p class="h" style="font-size:96px;margin-top:30px">Let's build it right<br>and keep it <span>secure.</span></p>
+    <p class="p" style="margin-top:40px;font-size:38px">Networks · Security · Servers · Smart homes · CCTV</p>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:300px;text-align:center"><span class="pill" style="font-size:40px;padding:30px 50px">WhatsApp 0803 388 5969</span></div>
+  <div class="band" style="height:20px"></div>
+</div>
+
+<!-- ============ STORY 02 1080x1920: hacked? ============ -->
+<div data-name="story-02-been-hacked" style="width:1080px;height:1920px;background:var(--spark)">
+  <div style="position:absolute;left:90px;right:90px;top:240px;color:var(--midnight)">
+    <div class="ey" style="color:var(--midnight)">Security emergency?</div>
+    <p class="h" style="font-size:110px;margin-top:30px;color:var(--midnight)">Think you've been hacked?</p>
+    <ul class="list" style="margin-top:80px">
+      <li style="color:var(--midnight);font-size:44px"><b style="background:var(--midnight);color:#fff;width:76px;height:76px">1</b>Unplug it from the network. Don't switch it off.</li>
+      <li style="color:var(--midnight);font-size:44px"><b style="background:var(--midnight);color:#fff;width:76px;height:76px">2</b>Don't pay or reply to the attacker.</li>
+      <li style="color:var(--midnight);font-size:44px"><b style="background:var(--midnight);color:#fff;width:76px;height:76px">3</b>Call IVISION immediately.</li>
+    </ul>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:520px;background:var(--midnight);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px">
+    <p class="h" style="font-size:88px">0803 388 5969</p>
+    <img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:90px" alt="">
+  </div>
+</div>
+
+<!-- ============ GOOGLE BUSINESS PROFILE POST 1200x900 ============ -->
+<div data-name="google-business-post-1200x900" style="width:1200px;height:900px">
+  <div class="bg"></div><div class="grid-lines"></div>
+  <img class="eye" src="../../brand/logo/ivision-mark-reversed.svg" style="right:-60px;top:160px;width:600px;opacity:.14" alt="">
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="left:80px;top:80px;height:84px" alt="">
+  <div style="position:absolute;left:80px;top:300px;width:760px">
+    <p class="h" style="font-size:76px">Network, security and smart home experts in <span>Kaduna</span></p>
+    <p class="p" style="margin-top:28px;font-size:30px">Free site consultation · Fully documented installs</p>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:70px"><span class="pill">0803 388 5969</span><span>ivisionsmart.com.ng</span></div>
+  <div class="band" style="height:14px"></div>
+</div>
+
+<!-- ============ WHATSAPP STATUS / FLYER 1080x1350 (portrait post) ============ -->
+<div data-name="post-07-services-portrait-1080x1350" style="width:1080px;height:1350px">
+  <div class="bg"></div>
+  <img class="logo" src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="left:80px;top:80px;height:84px" alt="">
+  <div style="position:absolute;left:80px;right:80px;top:250px">
+    <p class="h" style="font-size:72px">What we do</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px">
+      <div class="card"><p class="h" style="font-size:38px">Networking<br>&amp; Wi-Fi</p><p class="p" style="font-size:26px;margin-top:12px">Cabling, Wi-Fi, VPN, failover</p></div>
+      <div class="card"><p class="h" style="font-size:38px">Cyber-<br>security</p><p class="p" style="font-size:26px;margin-top:12px">Assessments, firewalls, training</p></div>
+      <div class="card"><p class="h" style="font-size:38px">Servers<br>&amp; cloud</p><p class="p" style="font-size:26px;margin-top:12px">Microsoft 365, backups, Linux</p></div>
+      <div class="card"><p class="h" style="font-size:38px">Smart<br>homes</p><p class="p" style="font-size:26px;margin-top:12px">Lighting, locks, energy, Wi-Fi</p></div>
+      <div class="card"><p class="h" style="font-size:38px">CCTV &amp;<br>access</p><p class="p" style="font-size:26px;margin-top:12px">Cameras, doors, attendance</p></div>
+      <div class="card"><p class="h" style="font-size:38px">IoT<br>monitoring</p><p class="p" style="font-size:26px;margin-top:12px">Solar, cold rooms, water</p></div>
+    </div>
+  </div>
+  <div class="foot" style="left:80px;right:80px;bottom:70px"><span class="pill">WhatsApp 0803 388 5969</span><span>ivisionsmart.com.ng</span></div>
+  <div class="band" style="height:16px"></div>
+</div>
+</body>
+</html>

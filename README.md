@@ -1,0 +1,69 @@
+# IVISION Smart Resources — Brand, Profile, Stationery, Website & Marketing
+
+Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Kaduna) in one place: the brand identity, company profile, print stationery, the website for **www.ivisionsmart.com.ng**, and the digital marketing kit.
+
+## Ready-to-use files (`dist/`)
+
+| Folder | What's inside |
+|---|---|
+| `dist/brand/` | **Brand Guidelines** (12-page PDF) and `png/` logo exports: transparent logos, avatars, app icons and favicons |
+| `dist/profile/` | **Company Profile 2026** (28-page A4 PDF) |
+| `dist/stationery/` | Letterhead (PDF + editable **Word .docx**), invoice, quotation, A5 receipt, DL compliment slip, business cards (CEO + GM, with 3 mm bleed) and staff ID cards (CR80) |
+| `dist/marketing/` | **Digital Marketing Strategy** (PDF), **90-day Content Calendar** (PDF), **SEO and Google Setup Guide** (PDF) and `social/` graphics (posts, stories, Facebook/LinkedIn covers, Google post, link-preview image) |
+
+Also:
+- `brand/logo/*.svg`: master vector logos. Give printers and sign-makers SVG or PDF only.
+- `marketing/content-calendar.csv`: import it into Google Sheets to track posting.
+- `marketing/email-signature.html`: copy-paste signatures for Gmail and Outlook.
+- `website/public/`: the finished website, ready to upload.
+
+## Repository layout
+
+```
+brand/          logo SVGs, logo export sheet, brand guidelines source
+profile/        company profile source (HTML)
+stationery/     letterhead, invoice, quotation, receipt, slip, business cards, ID cards
+marketing/      strategy, calendar, SEO guide, email signature, social/ templates
+website/        src/ (pages + layout), static/ (CSS, JS, fonts, images), build.py, public/ (built site)
+shared/         brand tokens, print CSS, fonts (SIL OFL), QR codes, document script
+tools/          render.mjs (HTML → PDF/PNG), check-overflow.mjs, make-qr.py, make-docx.py, make-calendar.py
+dist/           rendered outputs
+```
+
+## Rebuilding
+
+Everything is plain HTML and CSS, so edit the source and rebuild.
+
+```bash
+python3 tools/make-qr.py          # QR codes (needs: pip install segno)
+python3 tools/make-calendar.py    # content calendar CSV + HTML
+node tools/render.mjs             # all PDFs and PNGs into dist/ (needs Playwright + Chromium)
+python3 tools/make-docx.py        # Word letterhead (needs: pip install python-docx)
+python3 website/build.py          # website into website/public/
+```
+
+Run `node tools/render.mjs profile` (or `stationery`, `social`, …) to render only matching items.
+
+## Website
+
+- Static site: no database or CMS to maintain or hack. It is fast and works on any host.
+- Pages: Home, Services, Networking, Cybersecurity, Servers & cloud, Smart home, CCTV/access/IoT, Support plans, How we work, About, FAQ, Contact, Privacy, 404.
+- SEO is built in: unique titles and descriptions, canonical URLs, Open Graph link previews, `LocalBusiness`/`Service`/`FAQPage`/`BreadcrumbList` structured data, `sitemap.xml` and `robots.txt`.
+- Contact form: it opens WhatsApp or email with the message pre-filled, so nothing is stored on the server. There are also click-to-chat WhatsApp buttons on every page.
+- Security headers for Apache/cPanel (`.htaccess`) and Netlify/Cloudflare Pages (`_headers`).
+- **Deploy:** upload the contents of `website/public/` (including `.htaccess`) to `public_html`. Or connect the repo to Cloudflare Pages or Netlify with build command `python3 website/build.py` and output folder `website/public`. The full steps are in the SEO and Google Setup Guide.
+- **Edit:** change files in `website/src/pages/`, then run `python3 website/build.py`.
+
+## Before printing or publishing
+
+1. **Register `ivisionsmart.com.ng`.** Its availability was not checked, and it appears on everything.
+2. **Business email.** Documents use `hamisubashiru@gmail.com`. Once domain email exists, search and replace it, then rebuild.
+3. **Business hours.** The website contact page shows *Mon–Fri 8:00–17:00, Saturday by appointment*. Confirm or change this in `website/src/pages/contact.html`.
+4. **Support plan response targets** (profile p.22, website `/support-plans/`) are proposed defaults. Confirm them before offering them in contracts.
+5. **Placeholders shown in orange**: bank details on the invoice, workmanship warranty period on the quotation, staff photos, case studies, and certifications or partnerships. Fill these with real information only.
+6. **Photos.** Add real project photos with client permission. No stock photos are presented as IVISION work.
+7. **Social links.** Add Facebook, Instagram and LinkedIn URLs to `website/src/layout.html` once the pages exist.
+
+## Fonts and licences
+
+Poppins and Inter are free under the SIL Open Font License (licence files are in `shared/fonts/`). The QR codes were generated with segno.

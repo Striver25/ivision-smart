@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION — SEO and Google Setup Guide</title>
+<link rel="stylesheet" href="../shared/print.css">
+<style>
+.cover-band{position:absolute;left:0;right:0;bottom:0;height:9mm;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))}
+code{font:500 8.5pt ui-monospace,Menlo,Consolas,monospace;background:var(--mist);padding:.3mm 1.2mm;border-radius:1mm;color:var(--ink)}
+.chk li{list-style:none;position:relative;padding-left:6mm;margin-bottom:1.6mm;font-size:9.3pt;color:var(--slate)}
+.chk{padding:0;margin:0}
+.chk li::before{content:"";position:absolute;left:0;top:1mm;width:3.2mm;height:3.2mm;border:.4mm solid var(--link);border-radius:.8mm}
+</style>
+</head>
+<body data-root="../" data-foot="SEO and Google setup guide">
+
+<section class="page dark flush">
+  <img class="bg-eye" src="../brand/logo/ivision-mark-reversed.svg" alt="" style="top:60mm">
+  <div style="position:absolute;left:18mm;top:22mm"><img src="../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:17mm" alt="IVISION Smart Resources"></div>
+  <div style="position:absolute;left:18mm;right:18mm;top:120mm">
+    <div class="eyebrow">Step-by-step guide</div>
+    <h1 style="font-size:40pt;line-height:1.05">Get found on Google.</h1>
+    <p class="muted" style="font-size:12.5pt;max-width:140mm">Domain, hosting, Google Business Profile, Search Console, Analytics, local SEO and reviews, in the order to do them.</p>
+  </div>
+  <div class="cover-band"></div>
+</section>
+
+<section class="page" data-sec="1 · Domain and email">
+  <div class="eyebrow">Step 1</div>
+  <h1>Register the domain and business email</h1>
+  <div class="steps">
+    <div class="st"><div><h3>Register ivisionsmart.com.ng</h3><p>Use a NiRA-accredited registrar (see the list at nira.org.ng). <code>.com.ng</code> is open to any registrant. Also consider <code>ivisionsmart.ng</code> and <code>ivisionsmart.com</code> to protect the name. Register in the business name with a company-controlled email.</p></div></div>
+    <div class="st"><div><h3>Secure the account</h3><p>Turn on two-factor sign-in, registrar lock and auto-renew. Diarise the renewal date.</p></div></div>
+    <div class="st"><div><h3>Set up business email</h3><p>Google Workspace or Microsoft 365 for <code>info@</code>, <code>sales@</code>, <code>support@</code> and personal addresses (for example <code>hamisu@</code>, <code>khadijah@</code>). Avoid using a personal Gmail on printed material long-term.</p></div></div>
+    <div class="st"><div><h3>Protect the email domain</h3><p>Publish SPF, DKIM and DMARC DNS records as your email provider instructs. Start DMARC at <code>p=none</code>, review reports, then move to <code>quarantine</code>.</p></div></div>
+    <div class="st"><div><h3>Update everything</h3><p>When the new email is live, change it in the website (<code>website/src</code>), stationery, email signature and social profiles, then rebuild.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-sec="2 · Publish the website">
+  <div class="eyebrow">Step 2</div>
+  <h1>Publish the website</h1>
+  <p class="lead">The site is static HTML: no database, nothing to hack in WordPress plugins, very fast. Upload the contents of <code>website/public/</code> to any host.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Option A · cPanel host (common in Nigeria)</h3><ol class="small muted" style="padding-left:4mm">
+      <li>Buy a small shared hosting plan with free SSL (Let's Encrypt / AutoSSL).</li>
+      <li>Point the domain's nameservers to the host.</li>
+      <li>In File Manager, open <code>public_html</code> and upload everything inside <code>website/public/</code>, including the hidden <code>.htaccess</code> file.</li>
+      <li>Run AutoSSL; then visit <code>https://www.ivisionsmart.com.ng</code>.</li>
+    </ol></div>
+    <div class="card"><h3>Option B · Cloudflare Pages or Netlify (free tier)</h3><ol class="small muted" style="padding-left:4mm">
+      <li>Push this repository to GitHub.</li>
+      <li>Create a Pages/Netlify site from the repository.</li>
+      <li>Build command: <code>python3 website/build.py</code>; output folder: <code>website/public</code>.</li>
+      <li>Add the custom domain and follow the DNS instructions. HTTPS is automatic.</li>
+    </ol></div>
+  </div>
+  <h2>After publishing, check</h2>
+  <ul class="chk">
+    <li>Site loads on <code>https://www.</code> and redirects from <code>http://</code> and the bare domain</li>
+    <li>WhatsApp buttons open a chat with 0803 388 5969</li>
+    <li>Contact form opens WhatsApp or email with the message filled in</li>
+    <li><code>/sitemap.xml</code> and <code>/robots.txt</code> load</li>
+    <li>Link preview looks right when the URL is pasted into WhatsApp</li>
+    <li>Mobile check: open every page on a phone</li>
+  </ul>
+  <h2>Editing the website later</h2>
+  <p class="muted small">Edit the page files in <code>website/src/pages/</code> (plain HTML with a small header block), then run <code>python3 website/build.py</code> and upload <code>website/public/</code> again. Header, footer, menu, SEO tags, structured data and sitemap are generated automatically.</p>
+</section>
+
+<section class="page" data-sec="3 · Google Business Profile">
+  <div class="eyebrow">Step 3 · Most important for local search</div>
+  <h1>Google Business Profile</h1>
+  <p class="lead">This is what appears on Google Maps and in the local results box when someone searches "CCTV installation Kaduna". It often brings more calls than the website.</p>
+  <div class="steps">
+    <div class="st"><div><h3>Create the profile</h3><p>Go to business.google.com with the business Google account. Name: <b>IVISION Smart Resources</b> exactly (no keywords added; Google suspends stuffed names).</p></div></div>
+    <div class="st"><div><h3>Categories</h3><p>Type and pick the closest primary category Google offers, such as <b>Computer support and services</b> or <b>Computer networking service</b>. Add secondary categories for security system installation and home automation. Google's category names change, so choose the nearest match; never pick "Internet service provider" (you don't sell internet access).</p></div></div>
+    <div class="st"><div><h3>Location and service area</h3><p>Show the office address if clients can visit; otherwise hide it and set a service area (Kaduna and surrounding LGAs).</p></div></div>
+    <div class="st"><div><h3>Verify</h3><p>Complete Google's verification (video, phone or postcard, as offered). Do not edit name or address during verification.</p></div></div>
+    <div class="st"><div><h3>Complete every field</h3><p>Phone 0803 388 5969, website, hours, services list with descriptions, a 750-character description, logo (avatar PNG), cover (Google post image), and at least 10 real photos.</p></div></div>
+    <div class="st"><div><h3>Keep it active</h3><p>Post weekly (offers, tips, completed jobs), add photos monthly, answer Q&amp;A and reply to every review within 48 hours.</p></div></div>
+  </div>
+  <div class="callout mt-m"><b>Business description (paste):</b> IVISION Smart Resources designs, installs and supports networks, Wi-Fi, cybersecurity, servers, CCTV, access control, smart-home and IoT systems for homes, businesses and institutions in Kaduna. We survey before we quote, build to recognised standards, and hand over full documentation. Free initial consultation by phone or WhatsApp.</div>
+</section>
+
+<section class="page" data-sec="4 · Search Console and Analytics">
+  <div class="eyebrow">Step 4</div>
+  <h1>Search Console, Analytics and Bing</h1>
+  <div class="grid g2">
+    <div class="card"><h3>Google Search Console</h3><ol class="small muted" style="padding-left:4mm">
+      <li>search.google.com/search-console › Add property › <b>Domain</b>.</li>
+      <li>Add the TXT record it shows to the domain's DNS.</li>
+      <li>Submit <code>https://www.ivisionsmart.com.ng/sitemap.xml</code>.</li>
+      <li>Check "Pages" weekly for errors; check "Performance" monthly for search terms.</li>
+    </ol></div>
+    <div class="card"><h3>Google Analytics 4</h3><ol class="small muted" style="padding-left:4mm">
+      <li>analytics.google.com › create property "IVISION website", time zone Africa/Lagos, currency NGN.</li>
+      <li>Create a Web data stream; copy the Measurement ID (G-XXXX).</li>
+      <li>Ask your developer to add the tag to <code>website/src/layout.html</code> as an external script (the site's security policy blocks inline scripts) and rebuild.</li>
+      <li>Mark WhatsApp clicks, phone clicks and form sends as key events.</li>
+    </ol></div>
+    <div class="card"><h3>Bing Webmaster Tools</h3><p>Sign in at bing.com/webmasters and import the site from Search Console in one click. Bing also powers some AI assistants' search results.</p></div>
+    <div class="card"><h3>Meta Business Suite</h3><p>Connect the Facebook page, Instagram account and WhatsApp Business number in one place to schedule posts, see insights and manage messages.</p></div>
+  </div>
+  <div class="callout blue mt-m">Privacy: once Analytics is added, mention it in the website privacy notice (already covered) and avoid collecting personal data in analytics events.</div>
+</section>
+
+<section class="page" data-sec="5 · Local SEO">
+  <div class="eyebrow">Step 5</div>
+  <h1>Local SEO and keywords</h1>
+  <p class="lead">People search with a service and a place. Each service page is already written around one of these themes; use the same words in Google posts, social captions and directory listings.</p>
+  <table class="t">
+    <tr><th>Search theme</th><th>Example searches</th><th>Page</th></tr>
+    <tr><td>Networking</td><td>network installation Kaduna · Wi-Fi installation Kaduna · structured cabling Kaduna · office network setup</td><td>/networking/</td></tr>
+    <tr><td>CCTV and access</td><td>CCTV installation Kaduna · security camera installer · access control system Kaduna</td><td>/cctv-iot/</td></tr>
+    <tr><td>Smart home</td><td>smart home Kaduna · home automation Nigeria · smart gate Kaduna</td><td>/smart-home/</td></tr>
+    <tr><td>Cybersecurity</td><td>cybersecurity company Kaduna · IT security audit Nigeria · hacked email help</td><td>/cybersecurity/</td></tr>
+    <tr><td>Servers and cloud</td><td>Microsoft 365 setup Nigeria · server installation Kaduna · data backup service</td><td>/servers/</td></tr>
+    <tr><td>Support</td><td>IT support Kaduna · computer support company Kaduna</td><td>/support-plans/</td></tr>
+  </table>
+  <p class="xs muted mt-s">Use Search Console's Performance report after 4–6 weeks to see the real searches bringing visitors, and strengthen those pages.</p>
+  <h2>Consistent business details (NAP)</h2>
+  <p class="muted small">Name, address and phone must be identical everywhere: <b style="color:var(--ink)">IVISION Smart Resources · 2 Sokoto Close, Sokoto Road, Kaduna · 0803 388 5969</b>.</p>
+  <h2>Listings to create</h2>
+  <ul class="chk">
+    <li>Google Business Profile (step 3)</li>
+    <li>Bing Places for Business</li>
+    <li>Apple Business Connect (Apple Maps)</li>
+    <li>Facebook page with address and category; Instagram business profile; LinkedIn company page</li>
+    <li>Nigerian business directories such as VConnect and BusinessList.com.ng</li>
+    <li>Membership listings of any associations joined (for example a chamber of commerce)</li>
+  </ul>
+  <h2>Monthly website content</h2>
+  <p class="muted small">One article a month answering a real client question, for example "How much does CCTV installation cost in Kaduna?", "Mesh Wi-Fi vs access points" or "How to protect your business from payment fraud". Add each as a page in <code>website/src/pages/</code>.</p>
+</section>
+
+<section class="page" data-sec="6 · Reviews">
+  <div class="eyebrow">Step 6</div>
+  <h1>Reviews: the strongest trust signal</h1>
+  <div class="grid g2">
+    <div>
+      <h3>How to ask</h3>
+      <ul class="ticks">
+        <li>Ask at handover, when the client is happiest</li>
+        <li>Send the short review link from Google Business Profile › "Ask for reviews"</li>
+        <li>Make it easy: one link by WhatsApp, with a thank-you</li>
+        <li>Follow up once after three days; never more</li>
+      </ul>
+      <div class="callout blue mt-s small"><b>WhatsApp message:</b> "Thank you for choosing IVISION, [Name]. If you're happy with the work, would you leave us a short Google review? It really helps a young business. [link]"</div>
+    </div>
+    <div>
+      <h3>Rules</h3>
+      <ul class="dots">
+        <li>Never buy, swap or write fake reviews; Google removes them and can suspend the profile</li>
+        <li>Don't offer gifts or discounts in exchange for reviews</li>
+        <li>Reply to every review, positive or negative, politely and within 48 hours</li>
+        <li>For a negative review: thank, apologise for the experience, offer to resolve offline, follow through</li>
+      </ul>
+    </div>
+  </div>
+  <h2>Monthly SEO checklist</h2>
+  <div class="grid g2">
+    <ul class="chk">
+      <li>4 Google Business Profile posts published</li>
+      <li>New photos added to the profile</li>
+      <li>All reviews answered</li>
+      <li>Search Console: no new errors</li>
+    </ul>
+    <ul class="chk">
+      <li>One new website article published</li>
+      <li>Top search terms reviewed; pages improved</li>
+      <li>Business details consistent on all listings</li>
+      <li>Report numbers into the monthly marketing report</li>
+    </ul>
+  </div>
+</section>
+
+<script src="../shared/doc.js"></script>
+</body>
+</html>

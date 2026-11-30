@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="theme-color" content="#0A1B34">
+<link rel="icon" type="image/svg+xml" href="/assets/img/ivision-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IVISION Smart Resources">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://www.ivisionsmart.com.ng/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_NG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+{{jsonld}}
+<!-- Analytics: paste the Google Analytics 4 tag here after creating the property (see marketing/seo-google-setup). -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="IVISION Smart Resources home"><img src="/assets/img/ivision-logo-horizontal.svg" alt="IVISION Smart Resources" width="137" height="42"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">{{icon:menu}}</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      {{nav}}
+      <a class="btn btn-primary" href="https://wa.me/2348033885969" rel="noopener">{{icon:whatsapp}} Chat on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{content}}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/img/ivision-logo-horizontal-reversed.svg" alt="IVISION Smart Resources" width="170" height="52" style="height:52px;width:auto;margin-bottom:1rem">
+        <p>Networks, cybersecurity, servers, smart homes and IoT, designed properly, documented fully and supported after handover.</p>
+        <div class="social">
+          <a href="https://wa.me/2348033885969" aria-label="WhatsApp" rel="noopener">{{icon:whatsapp}}</a>
+          <!-- Add Facebook, Instagram and LinkedIn links here once the business pages are created. -->
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/networking/">Networking and Wi-Fi</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/servers/">Servers and cloud</a></li>
+          <li><a href="/smart-home/">Smart home</a></li>
+          <li><a href="/cctv-iot/">CCTV, access and IoT</a></li>
+          <li><a href="/support-plans/">Support plans</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/how-we-work/">How we work</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy notice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>2 Sokoto Close, Sokoto Road,<br>Kaduna, Kaduna State, Nigeria</li>
+          <li><a href="tel:+2348033885969">0803 388 5969</a></li>
+          <li><a href="tel:+2348133959129">0813 395 9129</a></li>
+          <li><a href="mailto:hamisubashiru@gmail.com">hamisubashiru@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> IVISION SMART RESOURCES · Registered business name, CAC BN 8903771</span>
+      <span>Kaduna, Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2348033885969" aria-label="Chat with IVISION on WhatsApp" rel="noopener">{{icon:whatsapp}}</a>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION Receipt A5</title>
+<link rel="stylesheet" href="stationery.css">
+<style>
+@page{size:148mm 210mm;margin:0}
+.page{width:148mm;height:210mm}
+.sheet .lh-head{left:12mm;right:12mm;top:9mm}
+.sheet .lh-head img{height:12mm}
+.sheet .lh-rule{left:12mm;right:12mm;top:26mm}
+.sheet .body{left:12mm;right:12mm;top:31mm;bottom:20mm;font-size:9pt}
+.sheet .lh-foot{padding:3mm 12mm 3.5mm;font-size:6.4pt}
+.sheet .lh-foot img{height:7mm}
+.row{display:grid;grid-template-columns:34mm 1fr;align-items:end;gap:3mm;margin-bottom:3.2mm}
+.amt{border:.6mm solid var(--midnight);border-radius:var(--r-sm);padding:2.5mm 4mm;display:flex;justify-content:space-between;align-items:center}
+.amt b{font:800 15pt var(--font-display)}
+.method span{display:inline-flex;align-items:center;gap:1.5mm;margin-right:4mm;font-size:8.5pt}
+.method i{width:3.5mm;height:3.5mm;border:.4mm solid var(--ink);border-radius:.7mm;display:inline-block}
+</style>
+</head>
+<body>
+<section class="page sheet">
+  <div class="topbar"></div>
+  <div class="lh-head">
+    <img src="../brand/logo/ivision-logo-horizontal.svg" alt="IVISION Smart Resources">
+    <div style="text-align:right"><div class="doc-title" style="font-size:17pt">RECEIPT</div>
+      <div class="small" style="margin-top:1mm">No. <b>IVS-RCT-</b>______</div></div>
+  </div>
+  <div class="lh-rule"></div>
+  <div class="body">
+    <div class="row"><div class="label">Date</div><div class="field"></div></div>
+    <div class="row"><div class="label">Received from</div><div class="field"></div></div>
+    <div class="row"><div class="label">The sum of (words)</div><div class="field"></div></div>
+    <div class="row"><div class="label"></div><div class="field"></div></div>
+    <div class="row"><div class="label">Being payment for</div><div class="field"></div></div>
+    <div class="row"><div class="label">Invoice / quotation no.</div><div class="field"></div></div>
+    <div class="label" style="margin-top:4mm">Payment method</div>
+    <div class="method" style="margin-bottom:5mm"><span><i></i>Bank transfer</span><span><i></i>POS</span><span><i></i>Cash</span><span><i></i>Cheque</span></div>
+    <div class="grid g2" style="gap:5mm;align-items:center">
+      <div class="amt"><span class="label" style="margin:0">Amount ₦</span><b></b></div>
+      <div class="small muted">Balance outstanding: ₦ ____________</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:14mm">
+      <div class="sigline" style="width:52mm">Received by (name and signature)</div>
+      <div class="sigline" style="width:36mm">Stamp</div>
+    </div>
+    <p class="xs muted" style="margin-top:6mm">This receipt confirms payment only. Keep it for warranty claims. Thank you for choosing IVISION Smart Resources.</p>
+  </div>
+  <div class="lh-foot">
+    <div><b>IVISION SMART RESOURCES</b> · CAC BN 8903771 · TIN 33602313-0001<br>2 Sokoto Close, Sokoto Road, Kaduna · 0803 388 5969 · www.ivisionsmart.com.ng</div>
+    <img src="../brand/logo/ivision-mark-reversed.svg" alt="">
+  </div>
+</section>
+</body>
+</html>
