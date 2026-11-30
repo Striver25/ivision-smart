@@ -19,7 +19,7 @@ Inside pages, {{icon:name}} inserts an inline SVG icon from ICONS below.
 """
 import json, re, shutil, datetime, pathlib, html
 
-SITE = 'https://www.ivisionsmart.com.ng'
+SITE = 'https://www.i-visionsmart.com'
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, STATIC, OUT = ROOT / 'src', ROOT / 'static', ROOT / 'public'
 

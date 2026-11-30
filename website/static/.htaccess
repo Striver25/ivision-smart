@@ -8,8 +8,8 @@ Options -Indexes
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   # Force www
-  RewriteCond %{HTTP_HOST} ^ivisionsmart\.com\.ng$ [NC]
-  RewriteRule ^ https://www.ivisionsmart.com.ng%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^i-visionsmart\.com$ [NC]
+  RewriteRule ^ https://www.i-visionsmart.com%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>

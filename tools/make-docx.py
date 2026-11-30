@@ -31,7 +31,7 @@ t.columns[0].width = t.cell(0,0).width = Mm(95); t.cell(0,1).width = Mm(79)
 t.cell(0,0).paragraphs[0].add_run().add_picture(str(logo), width=Mm(62))
 p = t.cell(0,1).paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 for i, (txt, bold) in enumerate([('2 Sokoto Close, Sokoto Road', True), ('Kaduna, Kaduna State, Nigeria', False),
-        ('0803 388 5969 · 0813 395 9129', False), ('hamisubashiru@gmail.com', False), ('www.ivisionsmart.com.ng', True)]):
+        ('0803 388 5969 · 0813 395 9129', False), ('hamisubashiru@gmail.com', False), ('www.i-visionsmart.com', True)]):
     r = p.add_run(txt + ('\n' if i < 4 else '')); r.font.size = Pt(8); r.bold = bold; r.font.color.rgb = NAVY if bold else SLATE
 hp = hdr.add_paragraph(); border(hp); hdr.paragraphs[0].paragraph_format.space_after = Pt(0)
 

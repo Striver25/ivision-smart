@@ -4,10 +4,10 @@ out = pathlib.Path(__file__).resolve().parent.parent / 'shared' / 'qr'
 out.mkdir(parents=True, exist_ok=True)
 def vcard(name, first, last, title, phone, email=None):
     return segno.helpers.make_vcard_data(name=f'{last};{first}', displayname=name, org='IVISION Smart Resources',
-        title=title, phone=phone, email=email, url='https://www.ivisionsmart.com.ng',
+        title=title, phone=phone, email=email, url='https://www.i-visionsmart.com',
         street='2 Sokoto Close, Sokoto Road', city='Kaduna', region='Kaduna State', country='Nigeria')
 codes = {
-    'website': 'https://www.ivisionsmart.com.ng',
+    'website': 'https://www.i-visionsmart.com',
     'whatsapp': 'https://wa.me/2348033885969',
     'vcard-hamisu-bashiru': vcard('Hamisu Bashiru', 'Hamisu', 'Bashiru', 'CEO / Managing Director', '+2348033885969', 'hamisubashiru@gmail.com'),
     'vcard-khadijah-umar-abubakar': vcard('Khadijah Umar Abubakar', 'Khadijah', 'Umar Abubakar', 'General Manager', '+2348133959129'),

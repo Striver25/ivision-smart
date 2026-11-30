@@ -14,7 +14,7 @@
     const f = document.createElement('div');
     f.className = 'run-foot';
     f.innerHTML = '<span></span><span class="pg"></span>';
-    f.firstChild.textContent = 'IVISION SMART RESOURCES · ' + foot + ' · www.ivisionsmart.com.ng';
+    f.firstChild.textContent = 'IVISION SMART RESOURCES · ' + foot + ' · www.i-visionsmart.com';
     p.prepend(head);
     p.append(f);
   });

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ivisionsmart.com.ng/sitemap.xml
+Sitemap: https://www.i-visionsmart.com/sitemap.xml

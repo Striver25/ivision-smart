@@ -1,6 +1,6 @@
 # IVISION Smart Resources — Brand, Profile, Stationery, Website & Marketing
 
-Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Kaduna) in one place: the brand identity, company profile, print stationery, the website for **www.ivisionsmart.com.ng**, and the digital marketing kit.
+Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Kaduna) in one place: the brand identity, company profile, print stationery, the website for **www.i-visionsmart.com**, and the digital marketing kit.
 
 ## Ready-to-use files (`dist/`)
 
@@ -56,7 +56,7 @@ Run `node tools/render.mjs profile` (or `stationery`, `social`, …) to render o
 
 ## Before printing or publishing
 
-1. **Register `ivisionsmart.com.ng`.** Its availability was not checked, and it appears on everything.
+1. **Register `i-visionsmart.com`** if you have not already. It appears on everything. Also consider `ivisionsmart.com` (no hyphen) as a redirect, because people often leave the hyphen out.
 2. **Business email.** Documents use `hamisubashiru@gmail.com`. Once domain email exists, search and replace it, then rebuild.
 3. **Business hours.** The website contact page shows *Mon–Fri 8:00–17:00, Saturday by appointment*. Confirm or change this in `website/src/pages/contact.html`.
 4. **Support plan response targets** (profile p.22, website `/support-plans/`) are proposed defaults. Confirm them before offering them in contracts.
