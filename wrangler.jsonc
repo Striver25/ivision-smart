@@ -3,7 +3,7 @@
 // The site is rebuilt from website/src with: python3 website/build.py
 {
   "name": "ivision-smart",
-  "compatibility_date": "2026-11-01",
+  "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./website/public",
     "not_found_handling": "404-page",
