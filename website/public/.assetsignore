@@ -1,0 +1,2 @@
+# Files in website/public that Cloudflare should not serve
+.htaccess
