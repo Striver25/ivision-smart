@@ -68,7 +68,7 @@ BUSINESS_LD = {
     "image": SITE + "/assets/img/og-image.png",
     "description": "Networking, cybersecurity, server administration, smart-home and IoT solutions for homes, businesses and institutions across Nigeria.",
     "telephone": "+2348033885969",
-    "email": "hamisubashiru@gmail.com",
+    "email": "info@i-visionsmart.com",
     "address": {"@type": "PostalAddress", "streetAddress": "2 Sokoto Close, Sokoto Road", "addressLocality": "Kaduna",
                 "addressRegion": "Kaduna State", "addressCountry": "NG"},
     "areaServed": {"@type": "Country", "name": "Nigeria"},

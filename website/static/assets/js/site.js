@@ -43,7 +43,7 @@
         '\n\n' + message;
       var via = (e.submitter && e.submitter.value) || 'whatsapp';
       if (via === 'email') {
-        window.location.href = 'mailto:hamisubashiru@gmail.com?subject=' + encodeURIComponent('Website enquiry: ' + (service || 'General')) + '&body=' + encodeURIComponent(text);
+        window.location.href = 'mailto:info@i-visionsmart.com?subject=' + encodeURIComponent('Website enquiry: ' + (service || 'General')) + '&body=' + encodeURIComponent(text);
       } else {
         window.open('https://wa.me/2348033885969?text=' + encodeURIComponent(text), '_blank', 'noopener');
       }

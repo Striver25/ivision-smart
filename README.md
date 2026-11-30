@@ -58,7 +58,7 @@ Run `node tools/render.mjs profile` (or `stationery`, `social`, …) to render o
 ## Before printing or publishing
 
 1. **Domain:** `i-visionsmart.com` is registered on Cloudflare and live. Consider also registering `ivisionsmart.com` (no hyphen) as a redirect, because people often leave the hyphen out.
-2. **Business email.** Documents use `hamisubashiru@gmail.com`. Once domain email exists, search and replace it, then rebuild.
+2. **Business email.** Documents use `info@i-visionsmart.com`. Cloudflare Email Routing forwards it to the owner's Gmail, along with `sales@`, `support@` and `hamisu@`. Replies are sent from Gmail unless "Send mail as" or Google Workspace is set up.
 3. **Business hours.** The website contact page shows *Mon–Fri 8:00–17:00, Saturday by appointment*. Confirm or change this in `website/src/pages/contact.html`.
 4. **Support plan response targets** (profile p.22, website `/support-plans/`) are proposed defaults. Confirm them before offering them in contracts.
 5. **Placeholders shown in orange**: bank details on the invoice, workmanship warranty period on the quotation, staff photos, case studies, and certifications or partnerships. Fill these with real information only.
