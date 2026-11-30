@@ -4,6 +4,11 @@
 {
   "name": "ivision-smart",
   "compatibility_date": "2025-06-01",
+  // Custom domains: Cloudflare creates the DNS records and SSL certificates on deploy.
+  "routes": [
+    { "pattern": "i-visionsmart.com", "custom_domain": true },
+    { "pattern": "www.i-visionsmart.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./website/public",
     "not_found_handling": "404-page",
