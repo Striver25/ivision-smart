@@ -1,6 +1,6 @@
 # IVISION Smart Resources — Brand, Profile, Stationery, Website & Marketing
 
-Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Kaduna) in one place: the brand identity, company profile, print stationery, the website for **www.i-visionsmart.com**, and the digital marketing kit.
+Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Nigeria) in one place: the brand identity, company profile, print stationery, the website for **www.i-visionsmart.com**, and the digital marketing kit.
 
 ## Ready-to-use files (`dist/`)
 
