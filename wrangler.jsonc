@@ -1,0 +1,12 @@
+// Cloudflare deployment config: serves the pre-built static website in website/public.
+// Works for Workers (static assets) deploys via `npx wrangler deploy`.
+// The site is rebuilt from website/src with: python3 website/build.py
+{
+  "name": "ivision-smart",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./website/public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
