@@ -8,7 +8,8 @@ Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Nigeria) in one plac
 |---|---|
 | `dist/brand/` | **Brand Guidelines** (12-page PDF) and `png/` logo exports: transparent logos, avatars, app icons and favicons |
 | `dist/profile/` | **Company Profile 2026** (28-page A4 PDF) |
-| `dist/stationery/` | Letterhead (PDF + editable **Word .docx**), invoice, quotation, A5 receipt, DL compliment slip, business cards (CEO + GM, with 3 mm bleed) and staff ID cards (CR80) |
+| `dist/stationery/` | Print-ready PDFs: letterhead, invoice, quotation, A5 receipt, DL compliment slip, business cards (CEO + GM, with 3 mm bleed) and staff ID cards (CR80) |
+| `dist/stationery/word/` | **Editable Word versions** of the stationery: letterhead, invoice, quotation, receipt, compliment slip, business cards and staff ID cards. They use Arial, the brand fallback font. |
 | `dist/marketing/` | **Digital Marketing Strategy** (PDF), **90-day Content Calendar** (PDF), **SEO and Google Setup Guide** (PDF) and `social/` graphics (posts, stories, Facebook/LinkedIn covers, Google post, link-preview image) |
 
 Also:
@@ -38,7 +39,7 @@ Everything is plain HTML and CSS, so edit the source and rebuild.
 python3 tools/make-qr.py          # QR codes (needs: pip install segno)
 python3 tools/make-calendar.py    # content calendar CSV + HTML
 node tools/render.mjs             # all PDFs and PNGs into dist/ (needs Playwright + Chromium)
-python3 tools/make-docx.py        # Word letterhead (needs: pip install python-docx)
+python3 tools/make-word-assets.py && node tools/make-word-stationery.js   # Word stationery (needs: npm i docx)
 python3 website/build.py          # website into website/public/
 ```
 
