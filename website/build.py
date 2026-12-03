@@ -77,8 +77,8 @@ BUSINESS_LD = {
     "knowsAbout": ["Computer networking", "Cybersecurity", "Server administration", "Smart home automation", "Internet of Things", "CCTV", "Access control"],
 }
 
-NAV = [('/', 'Home', 'home'), ('/services/', 'Services', 'services'), ('/smart-home/', 'Smart home', 'smart-home'),
-       ('/about/', 'About', 'about'), ('/contact/', 'Contact', 'contact')]
+NAV = [('/', 'Home', 'home'), ('/services/', 'Services', 'services'), ('/staysuite/', 'StaySuite', 'staysuite'),
+       ('/smart-home/', 'Smart home', 'smart-home'), ('/about/', 'About', 'about'), ('/contact/', 'Contact', 'contact')]
 
 CTA = '''<section>
   <div class="wrap">
@@ -131,6 +131,12 @@ def build():
             ld.append({"@context": "https://schema.org", "@type": "Service", "name": meta['service'], "serviceType": meta['service'],
                        "provider": {"@id": SITE + "/#business"}, "areaServed": "Nigeria", "url": SITE + path,
                        "description": meta['description']})
+        if meta.get('software'):
+            ld.append({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": meta['software'],
+                       "applicationCategory": "BusinessApplication", "applicationSubCategory": "Hotel property management system",
+                       "operatingSystem": "Web browser; on-premises server", "url": SITE + path, "description": meta['description'],
+                       "inLanguage": "en-NG", "countriesSupported": "NG",
+                       "publisher": {"@id": SITE + "/#business"}, "provider": {"@id": SITE + "/#business"}})
         if path != '/':
             crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                       {"@type": "ListItem", "position": 2, "name": re.sub('<[^>]+>', '', meta.get('crumb', meta['title'])).split('/')[-1].strip(), "item": SITE + path}]
@@ -147,6 +153,7 @@ def build():
                .replace('{{nav}}', nav_html)
                .replace('{{jsonld}}', '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld))
                .replace('{{robots}}', meta.get('robots', 'index,follow'))
+               .replace('{{extra_head}}', f'<link rel="stylesheet" href="{meta["css"]}">' if meta.get('css') else '')
                .replace('{{content}}', body))
         out = render_icons(out)
         dest = OUT / path.strip('/') / 'index.html' if path.endswith('/') else OUT / path.lstrip('/')
