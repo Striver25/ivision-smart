@@ -7,7 +7,7 @@ Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Nigeria) in one plac
 | Folder | What's inside |
 |---|---|
 | `dist/brand/` | **Brand Guidelines** (12-page PDF) and `png/` logo exports: transparent logos, avatars, app icons and favicons |
-| `dist/profile/` | **Company Profile 2026** (28-page A4 PDF) |
+| `dist/profile/` | **Company Profile 2026** (30-page A4 PDF, including iVision StaySuite on pages 19–20) |
 | `dist/stationery/` | Print-ready PDFs: letterhead, invoice, quotation, A5 receipt, DL compliment slip, business cards (CEO + GM, with 3 mm bleed) and staff ID cards (CR80) |
 | `dist/stationery/word/` | **Editable Word versions** of the stationery: letterhead, invoice, quotation, receipt, compliment slip, business cards and staff ID cards. They use Arial, the brand fallback font. |
 | `dist/marketing/` | **Digital Marketing Strategy** (PDF), **90-day Content Calendar** (PDF), **SEO and Google Setup Guide** (PDF) and `social/` graphics (posts, stories, Facebook/LinkedIn covers, Google post, link-preview image) |
@@ -16,6 +16,7 @@ Also:
 - `brand/logo/*.svg`: master vector logos. Give printers and sign-makers SVG or PDF only.
 - `marketing/content-calendar.csv`: import it into Google Sheets to track posting.
 - `marketing/email-signature.html`: copy-paste signatures for Gmail and Outlook.
+- `marketing/staysuite-pack/`: the original **iVision StaySuite** marketing pack (logos, screenshots, website copy). The product page is live at https://www.i-visionsmart.com/staysuite/.
 - `website/public/`: the finished website, ready to upload.
 
 ## Repository layout
@@ -48,7 +49,7 @@ Run `node tools/render.mjs profile` (or `stationery`, `social`, …) to render o
 ## Website
 
 - Static site: no database or CMS to maintain or hack. It is fast and works on any host.
-- Pages: Home, Services, Networking, Cybersecurity, Servers & cloud, Smart home, CCTV/access/IoT, Support plans, How we work, About, FAQ, Contact, Privacy, 404.
+- Pages: Home, Services, iVision StaySuite, Networking, Cybersecurity, Servers & cloud, Smart home, CCTV/access/IoT, Support plans, How we work, About, FAQ, Contact, Privacy, 404.
 - SEO is built in: unique titles and descriptions, canonical URLs, Open Graph link previews, `LocalBusiness`/`Service`/`FAQPage`/`BreadcrumbList` structured data, `sitemap.xml` and `robots.txt`.
 - Contact form: it opens WhatsApp or email with the message pre-filled, so nothing is stored on the server. There are also click-to-chat WhatsApp buttons on every page.
 - Security headers for Apache/cPanel (`.htaccess`) and Netlify/Cloudflare Pages (`_headers`).
