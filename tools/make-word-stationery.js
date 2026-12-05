@@ -271,18 +271,29 @@ async function complimentSlip() {
 }
 
 // ---------------------------------------------------------------- BUSINESS CARDS (85 x 55 mm)
-async function businessCards() {
+async function businessCards(ss = false) {
   const cardPage = { page: { size: { width: mm(85), height: mm(55) }, margin: { top: mm(6), bottom: mm(2), left: mm(10), right: mm(4), header: 0, footer: 0 } } };
-  const back = (name, title, lines, qr) => ({ properties: cardPage, children: [
+  const back = (name, title, lines, qr, caption = 'SAVE CONTACT', prod = null) => ({ properties: cardPage, children: [
     p([floatImg('card-side-strip.png', 4, 55, 0, 0), floatImg('mark-1024.png', 10, 7.5, 71, 4), floatImg(qr, 17, 17, 64, 34)]),
     ...name.map((n) => p(t(n, { pt: 12, bold: true }), { line: 250 })),
-    p(t(title, { pt: 6.5, bold: true, color: C.link, caps: true, spacing: 10 }), { before: 30, after: 200 }),
+    p(t(title, { pt: 6.5, bold: true, color: C.link, caps: true, spacing: 10 }), { before: 30, after: prod ? 20 : 200 }),
+    ...(prod ? [p(t(prod, { pt: 6, bold: true, color: C.sparkInk }), { after: 200 })] : []),
     ...lines.map(([k, v]) => p([t(k + '   ', { pt: 6.6, bold: true, color: C.link }), t(v, { pt: 6.6 })], { line: 260 })),
-    p(t('SAVE CONTACT', { pt: 4.5, color: C.slate }), { align: AlignmentType.RIGHT, before: 260, indent: { right: mm(1.5) } }),
+    p(t(caption, { pt: 4.5, color: C.slate }), { align: AlignmentType.RIGHT, before: 260, indent: { right: mm(1.5) } }),
   ] });
+  const frontPage = (file) => ({ properties: { page: { size: { width: mm(85), height: mm(55) }, margin: { top: 0, bottom: 0, left: 0, right: 0, header: 0, footer: 0 } } },
+    children: [p(floatImg(file, 85, 55, 0, 0))] });
+  if (ss) {
+    const prod = 'iVision StaySuite · IVISION Smart Resources';
+    const web = 'i-visionsmart.com/staysuite';
+    return save(docBase([
+      frontPage('staysuite-card-front.png'),
+      back(['Hamisu Bashiru'], 'CEO / Managing Director', [['T', '+234 803 388 5969'], ['E', CO.email], ['W', web]], 'qr-staysuite.png', 'SEE STAYSUITE', prod),
+      back(['Khadijah Umar', 'Abubakar'], 'General Manager', [['T', '+234 813 395 9129'], ['W', web]], 'qr-staysuite.png', 'SEE STAYSUITE', prod),
+    ]), 'IVISION-StaySuite-Business-Cards.docx');
+  }
   await save(docBase([
-    { properties: { page: { size: { width: mm(85), height: mm(55) }, margin: { top: 0, bottom: 0, left: 0, right: 0, header: 0, footer: 0 } } },
-      children: [p(floatImg('business-card-front.png', 85, 55, 0, 0))] },
+    frontPage('business-card-front.png'),
     back(['Hamisu Bashiru'], 'CEO / Managing Director', [['T', '+234 803 388 5969'], ['E', CO.email], ['W', CO.web], ['A', '2 Sokoto Close, Sokoto Road, Kaduna']], 'qr-vcard-hamisu-bashiru.png'),
     back(['Khadijah Umar', 'Abubakar'], 'General Manager', [['T', '+234 813 395 9129'], ['W', CO.web], ['A', '2 Sokoto Close, Sokoto Road, Kaduna']], 'qr-vcard-khadijah-umar-abubakar.png'),
   ]), 'IVISION-Business-Cards.docx');
@@ -333,5 +344,5 @@ async function idCards() {
 (async () => {
   await letterhead(); await billing('invoice'); await billing('quotation');
   await letterhead(true); await billing('staysuite'); await receipt(); await complimentSlip();
-  await businessCards(); await idCards();
+  await businessCards(); await businessCards(true); await idCards();
 })();

@@ -24,6 +24,7 @@ def vcard(name, first, last, title, phone, email=None):
         phone=phone, email=email, url='https://www.i-visionsmart.com', street='2 Sokoto Close, Sokoto Road',
         city='Kaduna', region='Kaduna State', country='Nigeria')
 for n, data in {'qr-website': 'https://www.i-visionsmart.com',
+                'qr-staysuite': 'https://www.i-visionsmart.com/staysuite/',
                 'qr-vcard-hamisu-bashiru': vcard('Hamisu Bashiru', 'Hamisu', 'Bashiru', 'CEO / Managing Director', '+2348033885969', 'info@i-visionsmart.com'),
                 'qr-vcard-khadijah-umar-abubakar': vcard('Khadijah Umar Abubakar', 'Khadijah', 'Umar Abubakar', 'General Manager', '+2348133959129')}.items():
     segno.make(data, error='m').save(str(out / f'{n}.png'), scale=12, border=0, dark='#0A1B34')
@@ -33,4 +34,10 @@ subprocess.run(['pdftoppm', '-r', '600', '-png', '-f', '1', '-l', '1', '-singlef
 im = Image.open(out / 'tmp-front.png'); px = 600 / 25.4 * 3
 im.crop((round(px), round(px), round(im.width - px), round(im.height - px))).save(out / 'business-card-front.png', optimize=True)
 (out / 'tmp-front.png').unlink()
+pdf2 = root / 'dist' / 'stationery' / 'IVISION-StaySuite-Business-Cards-print.pdf'
+if pdf2.exists():
+    subprocess.run(['pdftoppm', '-r', '600', '-png', '-f', '1', '-l', '1', '-singlefile', str(pdf2), str(out / 'tmp-front2')], check=True)
+    im = Image.open(out / 'tmp-front2.png')
+    im.crop((round(px), round(px), round(im.width - px), round(im.height - px))).save(out / 'staysuite-card-front.png', optimize=True)
+    (out / 'tmp-front2.png').unlink()
 print(sorted(p.name for p in out.iterdir()))

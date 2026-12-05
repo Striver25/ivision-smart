@@ -9,6 +9,7 @@ def vcard(name, first, last, title, phone, email=None):
 codes = {
     'website': 'https://www.i-visionsmart.com',
     'whatsapp': 'https://wa.me/2348033885969',
+    'staysuite': 'https://www.i-visionsmart.com/staysuite/',
     'vcard-hamisu-bashiru': vcard('Hamisu Bashiru', 'Hamisu', 'Bashiru', 'CEO / Managing Director', '+2348033885969', 'info@i-visionsmart.com'),
     'vcard-khadijah-umar-abubakar': vcard('Khadijah Umar Abubakar', 'Khadijah', 'Umar Abubakar', 'General Manager', '+2348133959129'),
 }
