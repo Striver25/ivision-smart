@@ -9,7 +9,7 @@ Everything for **IVISION SMART RESOURCES** (CAC BN 8903771, Nigeria) in one plac
 | `dist/brand/` | **Brand Guidelines** (13-page PDF, including the iVision StaySuite product brand) and `png/` logo exports: transparent logos, avatars, app icons and favicons |
 | `dist/profile/` | **Company Profile 2026** (30-page A4 PDF, including iVision StaySuite on pages 19–20) |
 | `dist/stationery/` | Print-ready PDFs: letterhead, invoice, quotation, A5 receipt, DL compliment slip, business cards (CEO + GM, with 3 mm bleed) and staff ID cards (CR80) |
-| `dist/stationery/word/` | **Editable Word versions** of the stationery: letterhead, invoice, quotation, receipt, compliment slip, business cards and staff ID cards. They use Arial, the brand fallback font. |
+| `dist/stationery/word/` | **Editable Word versions** of the stationery: letterhead, invoice, quotation, receipt, compliment slip, business cards and staff ID cards, plus a **StaySuite letterhead** (with a sample demo-invitation letter) and a **StaySuite quotation** (with StaySuite items pre-filled). They use Arial, the brand fallback font. |
 | `dist/marketing/` | **Digital Marketing Strategy** (PDF), **90-day Content Calendar** (PDF), **SEO and Google Setup Guide** (PDF) and `social/` graphics (posts, stories, Facebook/LinkedIn covers, Google post, link-preview image) |
 
 Also:

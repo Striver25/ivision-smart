@@ -69,12 +69,14 @@ const footLines = (extra) => [
 ];
 
 // Letterhead-style header: brand bar + logo left + block right
-function lhHeader(pageW, marginX, rightChildren, logoW = 62) {
+const LOGO = { file: 'logo-horizontal-1000.png', ratio: 120 / 391 };
+const SS_LOGO = { file: 'staysuite-lockup-1600.png', ratio: 240 / 1531 };
+function lhHeader(pageW, marginX, rightChildren, logoW = 62, logo = LOGO) {
   const inner = mm(pageW - 2 * marginX);
   return new Header({ children: [
     p(floatImg('brand-bar.png', pageW, 2.2, 0, 0)),
     table([Math.round(inner * 0.55), inner - Math.round(inner * 0.55)], [row([
-      cell([p(img('logo-horizontal-1000.png', logoW, logoW * 120 / 391))], { w: Math.round(inner * 0.55), pad: 0, v: VerticalAlign.CENTER }),
+      cell([p(img(logo.file, logoW, logoW * logo.ratio))], { w: Math.round(inner * 0.55), pad: 0, v: VerticalAlign.CENTER }),
       cell(rightChildren, { w: inner - Math.round(inner * 0.55), pad: 0, v: VerticalAlign.CENTER }),
     ])]),
     p(t(' ', { pt: 4 }), { border: { bottom: line(C.line, 6) }, after: 0 }),
@@ -91,8 +93,8 @@ const a4Page = (top = 46, bottom = 30, x = 18) => ({ page: { size: { width: mm(2
   margin: { top: mm(top), bottom: mm(bottom), left: mm(x), right: mm(x), header: mm(10), footer: 0 } } });
 
 // ---------------------------------------------------------------- LETTERHEAD
-async function letterhead() {
-  const body = [
+async function letterhead(ss = false) {
+  const body = ss ? staysuiteLetterBody() : [
     table([mm(87), mm(87)], [row([
       cell([p([t('Ref: '), t('IVS/2026/___', { bold: true })])], { w: mm(87), pad: 0 }),
       cell([p([t('Date: '), t('___ ________ 2026', { bold: true })], { align: AlignmentType.RIGHT })], { w: mm(87), pad: 0 }),
@@ -108,29 +110,63 @@ async function letterhead() {
     p(t('CEO / Managing Director')),
     p(t('IVISION Smart Resources')),
   ];
-  await save(docBase([{ properties: a4Page(), headers: { default: lhHeader(210, 18, contactBlock()) },
-    footers: { default: navyFooter(210, 18, footLines()) }, children: body }]), 'IVISION-Letterhead.docx');
+  await save(docBase([{ properties: a4Page(), headers: { default: ss ? lhHeader(210, 18, contactBlock(), 82, SS_LOGO) : lhHeader(210, 18, contactBlock()) },
+    footers: { default: navyFooter(210, 18, ss ? [footLines()[0], SS_FOOT] : footLines()) }, children: body }]),
+    ss ? 'IVISION-StaySuite-Letterhead.docx' : 'IVISION-Letterhead.docx');
+}
+
+const SS_FOOT = [t('iVision StaySuite is a product of IVISION Smart Resources · www.i-visionsmart.com/staysuite', { pt: 7.3, color: C.onDark })];
+// Sample demo-invitation letter on the StaySuite letterhead (overwrite freely)
+function staysuiteLetterBody() {
+  const b = (x) => p(t(x), { after: 140, line: 300 });
+  return [
+    table([mm(87), mm(87)], [row([
+      cell([p([t('Ref: '), t('IVS/SS/2026/___', { bold: true })])], { w: mm(87), pad: 0 }),
+      cell([p([t('Date: '), t('___ ________ 2026', { bold: true })], { align: AlignmentType.RIGHT })], { w: mm(87), pad: 0 }),
+    ])]),
+    p(t(''), { after: 160 }),
+    ...['The General Manager', 'Hotel name', 'Address'].map((x) => p(t(x), { line: 300 })),
+    p(t(''), { after: 100 }),
+    p(t('Dear Sir/Madam,'), { after: 140 }),
+    p(t('INVITATION TO A DEMONSTRATION OF iVISION STAYSUITE', { bold: true }), { after: 140 }),
+    b('iVision StaySuite is hotel management software made in Nigeria by IVISION Smart Resources. It runs bookings, the front desk, housekeeping, restaurants and bars, stores, HR and payroll and accounts in one system, with a guest app and your own booking website.'),
+    b('Because StaySuite runs on a server inside the hotel, check-ins, tills, kitchen screens and printers keep working when the internet drops. Prices are in naira, with 7.5% VAT, PAYE and pension built in, and every sale, charge and stock movement is tied to a person and a shift.'),
+    b('We would be pleased to show you StaySuite in a 30-minute demonstration using your own room types and prices, at your property or online. Please contact us on 0803 388 5969 (call or WhatsApp) or info@i-visionsmart.com to agree a convenient time. More information is at www.i-visionsmart.com/staysuite.'),
+    p(t('Yours faithfully,'), { after: 800 }),
+    p(t('Hamisu Bashiru', { bold: true })),
+    p(t('CEO / Managing Director')),
+    p(t('IVISION Smart Resources')),
+  ];
 }
 
 // ---------------------------------------------------------------- INVOICE / QUOTATION
+const SS_ITEMS = [
+  'iVision StaySuite plan: [Essentials / Professional / Resort], [monthly subscription / one-time licence]',
+  'Set-up: server installation, network, printers and card terminals',
+  'Data loading: rooms, rates, menus, stock, suppliers and staff',
+  'On-site training, department by department',
+  'Hardware (if required): server PC, 80 mm thermal printers',
+  'Support and updates (monthly)',
+];
 async function billing(kind) {
   const isInv = kind === 'invoice';
+  const ss = kind === 'staysuite';
   const inner = mm(174);
   const titleBlock = [
     p(t(isInv ? 'INVOICE' : 'QUOTATION', { pt: 22, bold: true }), { align: AlignmentType.RIGHT }),
-    p(t(isInv ? 'Tax invoice' : 'Valid for 14 days', { pt: 8.5, color: C.slate }), { align: AlignmentType.RIGHT }),
+    p(t(isInv ? 'Tax invoice' : ss ? 'iVision StaySuite · valid for 14 days' : 'Valid for 14 days', { pt: 8.5, color: C.slate }), { align: AlignmentType.RIGHT }),
   ];
   const col = Math.round(inner / 3);
   const info = table([col, col, inner - 2 * col], [row([
     cell([label('From'), p(t(CO.name, { pt: 8.5, bold: true })), p(t(CO.addr1, { pt: 8.5 })), p(t('Kaduna, Kaduna State', { pt: 8.5 })),
       p(t('BN 8903771 · TIN 33602313-0001', { pt: 8.5 })), p(t('0803 388 5969', { pt: 8.5 })), p(t(CO.email, { pt: 8.5 }))], { w: col, pad: 0, padX: 1 }),
     cell([label(isInv ? 'Bill to' : 'Prepared for'), field(), field(), field(), p(t('Client TIN', { pt: 7.5, color: C.slate }), { before: 40 }), field()], { w: col, pad: 0, padX: 2 }),
-    cell([label(isInv ? 'Invoice no.' : 'Quotation no.'), field(isInv ? 'IVS-INV-' : 'IVS-QT-'),
+    cell([label(isInv ? 'Invoice no.' : 'Quotation no.'), field(isInv ? 'IVS-INV-' : ss ? 'IVS-SS-QT-' : 'IVS-QT-'),
       table([Math.round((inner - 2 * col - mm(4)) / 2), (inner - 2 * col - mm(4)) - Math.round((inner - 2 * col - mm(4)) / 2)], [row([
         cell([label('Date'), field()], { w: Math.round((inner - 2 * col - mm(4)) / 2), pad: 0, padX: 0.5 }),
         cell([label(isInv ? 'Due date' : 'Valid until'), field()], { w: (inner - 2 * col - mm(4)) - Math.round((inner - 2 * col - mm(4)) / 2), pad: 0, padX: 0.5 }),
       ])]),
-      label(isInv ? 'Quotation / PO ref.' : 'Project / site'), field()], { w: inner - 2 * col, pad: 0, padX: 1 }),
+      label(isInv ? 'Quotation / PO ref.' : ss ? 'Property' : 'Project / site'), field()], { w: inner - 2 * col, pad: 0, padX: 1 }),
   ])]);
 
   const W = [mm(9), mm(88), mm(17), mm(30), mm(30)];
@@ -139,7 +175,7 @@ async function billing(kind) {
   const items = table(W, [
     row(head.map((h, i) => cell([p(t(h, { pt: 7, bold: true, color: C.white, caps: true }), { align: i >= 2 ? AlignmentType.RIGHT : undefined })],
       { w: W[i], fill: C.midnight, pad: 1.8, borders: hb }))),
-    ...Array.from({ length: 8 }, (_, r) => row(W.map((w, i) => cell([p(t(i === 0 ? String(r + 1) : ' ', { pt: 9 }), { align: i >= 2 ? AlignmentType.RIGHT : undefined })],
+    ...Array.from({ length: 8 }, (_, r) => row(W.map((w, i) => cell([p(t(i === 0 ? String(r + 1) : (i === 1 && ss && SS_ITEMS[r]) ? SS_ITEMS[r] : ' ', { pt: i === 1 ? 8.5 : 9 }), { align: i >= 2 ? AlignmentType.RIGHT : undefined })],
       { w, fill: r % 2 ? C.mist : undefined, pad: 1.8, borders: { ...hb, bottom: line(C.line, 4) } })), mm(8))),
   ]);
 
@@ -149,20 +185,30 @@ async function billing(kind) {
   totRows.push(row([cell([p(t(isInv ? 'Balance due (₦)' : 'Total (₦)', { pt: 10, bold: true, color: C.white }))], { w: mm(42), fill: C.midnight, pad: 2 }),
     cell([p(t(' ', { pt: 10, bold: true, color: C.white }), { align: AlignmentType.RIGHT })], { w: mm(30), fill: C.midnight, pad: 2 })]));
   const box = (children, w) => cell(children, { w, pad: 3, padX: 3.5, borders: { top: line(), bottom: line(), left: line(), right: line() } });
-  const leftBox = isInv
+  const leftBox = ss
+    ? [label('Property details'), table([mm(85)], ['Rooms', 'Outlets (restaurant, bar, spa, events)', 'Users and devices', 'Target go-live date'].map((x) =>
+        row([cell([p(t(x + ':', { pt: 8, color: C.slate }))], { w: mm(85), pad: 1.2, padX: 0, borders: { top: NONE, left: NONE, right: NONE, bottom: line('B9C6D8', 6) } })], mm(6))))]
+    : isInv
     ? [label('NRS e-invoice'), p(t('IRN and QR code will appear here once IVISION is onboarded to the Nigeria Revenue Service e-invoicing system.', { pt: 8, color: C.slate }))]
     : [label('Scope summary'), field(), field(), field(), field()];
   const mid = table([mm(92), mm(10), mm(72)], [row([box(leftBox, mm(92)), cell([p(t(''))], { w: mm(10) }),
     cell([table([mm(42), mm(30)], totRows)], { w: mm(72), pad: 0 })])]);
 
-  const payBox = isInv
+  const payBox = ss
+    ? [label('Plan and billing'), p([t('Plan:  ', { pt: 8.3, color: C.slate }), t('☐ Essentials   ☐ Professional   ☐ Resort', { pt: 8.3 })]),
+       p([t('Billing:  ', { pt: 8.3, color: C.slate }), t('☐ Monthly subscription   ☐ One-time licence', { pt: 8.3 })]),
+       p([t('Payment: ', { pt: 8.3, color: C.slate }), ph('[e.g. set-up and hardware 70% on acceptance, balance at go-live]')]),
+       p([t('Go-live: ', { pt: 8.3, color: C.slate }), ph('[weeks after acceptance]')])]
+    : isInv
     ? [label('Payment details'), p([t('Account name: ', { pt: 8.3, color: C.slate }), t(CO.name, { pt: 8.3, bold: true })]),
        p([t('Bank: ', { pt: 8.3, color: C.slate }), ph('[Bank name]')]), p([t('Account no.: ', { pt: 8.3, color: C.slate }), ph('[Account number]')]),
        p(t('Use the invoice number as the payment reference.', { pt: 8.3, color: C.slate }))]
     : [label('Delivery and payment'), p([t('Estimated delivery: ', { pt: 8.3, color: C.slate }), ph('[weeks after deposit]')]),
        p(t('Payment: 70% deposit on acceptance (equipment), 30% on completion, unless otherwise agreed.', { pt: 8.3, color: C.slate })),
        p([t('Workmanship warranty: ', { pt: 8.3, color: C.slate }), ph('[period]'), t(' from handover. Equipment: manufacturer warranty.', { pt: 8.3, color: C.slate })])];
-  const termsBox = [label('Terms'), p(t(isInv
+  const termsBox = [label('Terms'), p(t(ss
+    ? 'iVision StaySuite is licensed to the client by IVISION Smart Resources. The hotel owns its data and may request a full copy at any time. Subscriptions are billed monthly in advance. Go-live follows on-site training and a parallel run. Hardware prices may change with exchange rates after the validity date.'
+    : isInv
     ? 'Payment due within 14 days of invoice date unless otherwise agreed. Equipment remains the property of IVISION Smart Resources until paid in full. Warranty and support terms are as stated in the accepted quotation.'
     : 'Prices are in Naira and include VAT where shown. Equipment prices may change with exchange rates after the validity date. Work outside the scope above is quoted separately. Acceptance of this quotation forms an agreement on these terms.',
   { pt: 8.3, color: C.slate }))];
@@ -174,9 +220,10 @@ async function billing(kind) {
       : [p(t(' '), { border: { bottom: line(C.midnight, 6) } }), p(t('Accepted by client: name, signature, date', { pt: 7.5, color: C.slate }))], { w: mm(70), pad: 0, v: VerticalAlign.BOTTOM }),
   ])]);
   const gap = (n = 200) => p(t(''), { after: n });
-  await save(docBase([{ properties: a4Page(42, 28), headers: { default: lhHeader(210, 18, titleBlock) },
-    footers: { default: navyFooter(210, 18, [footLines()[0], [t(`2 Sokoto Close, Sokoto Road, Kaduna · 0803 388 5969 · ${CO.email} · ${CO.web}`, { pt: 7.3, color: C.onDark })]]) },
-    children: [info, gap(240), items, gap(200), mid, gap(240), pay, gap(500), sig] }]), isInv ? 'IVISION-Invoice.docx' : 'IVISION-Quotation.docx');
+  await save(docBase([{ properties: a4Page(42, 28), headers: { default: ss ? lhHeader(210, 18, titleBlock, 74, SS_LOGO) : lhHeader(210, 18, titleBlock) },
+    footers: { default: navyFooter(210, 18, [footLines()[0], ss ? SS_FOOT : [t(`2 Sokoto Close, Sokoto Road, Kaduna · 0803 388 5969 · ${CO.email} · ${CO.web}`, { pt: 7.3, color: C.onDark })]]) },
+    children: [info, gap(240), items, gap(200), mid, gap(240), pay, gap(500), sig] }]),
+    isInv ? 'IVISION-Invoice.docx' : ss ? 'IVISION-StaySuite-Quotation.docx' : 'IVISION-Quotation.docx');
 }
 
 // ---------------------------------------------------------------- RECEIPT (A5)
@@ -284,6 +331,7 @@ async function idCards() {
 }
 
 (async () => {
-  await letterhead(); await billing('invoice'); await billing('quotation'); await receipt(); await complimentSlip();
+  await letterhead(); await billing('invoice'); await billing('quotation');
+  await letterhead(true); await billing('staysuite'); await receipt(); await complimentSlip();
   await businessCards(); await idCards();
 })();
