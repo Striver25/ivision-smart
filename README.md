@@ -19,6 +19,10 @@ Also:
 - `marketing/staysuite-pack/`: the original **iVision StaySuite** marketing pack (logos, screenshots, website copy). The product page is live at https://www.i-visionsmart.com/staysuite/.
 - `website/public/`: the finished website, ready to upload.
 
+## For the printing press
+
+`python3 tools/make-print-pack.py` builds `release/IVISION-Print-Pack-CorelDRAW-JPEG.zip`. For every stationery item it contains CorelDRAW-ready vector files (PDF, EPS and SVG; CorelDRAW opens or imports all three), 300 dpi JPEGs, the fonts, vector logos and a spec sheet for the printer with sizes, bleed, paper and CMYK colours. CorelDRAW's own `.cdr` format can only be saved from CorelDRAW itself.
+
 ## Repository layout
 
 ```

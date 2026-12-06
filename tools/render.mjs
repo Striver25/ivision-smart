@@ -20,6 +20,8 @@ const jobs = [
   { src: 'profile/company-profile.html',         out: 'profile/IVISION-Company-Profile.pdf', type: 'pdf' },
   { src: 'stationery/letterhead.html',           out: 'stationery/IVISION-Letterhead-A4.pdf', type: 'pdf' },
   { src: 'stationery/invoice.html',              out: 'stationery/IVISION-Invoice-A4.pdf', type: 'pdf' },
+  { src: 'stationery/letterhead-staysuite.html', out: 'stationery/IVISION-StaySuite-Letterhead-A4.pdf', type: 'pdf' },
+  { src: 'stationery/quotation-staysuite.html', out: 'stationery/IVISION-StaySuite-Quotation-A4.pdf', type: 'pdf' },
   { src: 'stationery/receipt.html',              out: 'stationery/IVISION-Receipt-A5.pdf', type: 'pdf' },
   { src: 'stationery/quotation.html',            out: 'stationery/IVISION-Quotation-A4.pdf', type: 'pdf' },
   { src: 'stationery/business-cards.html',       out: 'stationery/IVISION-Business-Cards-print.pdf', type: 'pdf' },
