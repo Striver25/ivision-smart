@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-NG">
+<html lang="en-NG" data-ga="{{ga}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,6 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 {{extra_head}}
 {{jsonld}}
-<!-- Analytics: paste the Google Analytics 4 tag here after creating the property (see marketing/seo-google-setup). -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,12 +90,13 @@
     </div>
     <div class="foot-base">
       <span>© <span id="year">2026</span> IVISION SMART RESOURCES · Registered business name, CAC BN 8903771</span>
-      <span>Serving clients across Nigeria</span>
+      <span>Serving clients across Nigeria · <a href="/privacy/" id="cookie-settings">Cookie settings</a></span>
     </div>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/2348033885969" aria-label="Chat with IVISION on WhatsApp" rel="noopener">{{icon:whatsapp}}</a>
 <script src="/assets/js/site.js" defer></script>
+{{analytics}}
 </body>
 </html>

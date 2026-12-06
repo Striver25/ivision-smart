@@ -96,8 +96,8 @@ code{font:500 8.5pt ui-monospace,Menlo,Consolas,monospace;background:var(--mist)
     <div class="card"><h3>Google Analytics 4</h3><ol class="small muted" style="padding-left:4mm">
       <li>analytics.google.com › create property "IVISION website", time zone Africa/Lagos, currency NGN.</li>
       <li>Create a Web data stream; copy the Measurement ID (G-XXXX).</li>
-      <li>Ask your developer to add the tag to <code>website/src/layout.html</code> as an external script (the site's security policy blocks inline scripts) and rebuild.</li>
-      <li>Mark WhatsApp clicks, phone clicks and form sends as key events.</li>
+      <li>Put the ID in <code>GA_ID</code> at the top of <code>website/build.py</code> and push. The site already has the tracking code and a consent banner.</li>
+      <li>In Admin › Events, mark <code>generate_lead</code>, <code>whatsapp_click</code>, <code>phone_click</code> and <code>staysuite_demo_click</code> as key events.</li>
     </ol></div>
     <div class="card"><h3>Bing Webmaster Tools</h3><p>Sign in at bing.com/webmasters and import the site from Search Console in one click. Bing also powers some AI assistants' search results.</p></div>
     <div class="card"><h3>Meta Business Suite</h3><p>Connect the Facebook page, Instagram account and WhatsApp Business number in one place to schedule posts, see insights and manage messages.</p></div>

@@ -20,6 +20,8 @@ Inside pages, {{icon:name}} inserts an inline SVG icon from ICONS below.
 import json, re, shutil, datetime, pathlib, html
 
 SITE = 'https://www.i-visionsmart.com'
+# Google Analytics 4 Measurement ID (e.g. 'G-ABC123XYZ9'). Leave empty to switch analytics off.
+GA_ID = ''
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, STATIC, OUT = ROOT / 'src', ROOT / 'static', ROOT / 'public'
 
@@ -153,6 +155,8 @@ def build():
                .replace('{{nav}}', nav_html)
                .replace('{{jsonld}}', '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld))
                .replace('{{robots}}', meta.get('robots', 'index,follow'))
+               .replace('{{ga}}', GA_ID)
+               .replace('{{analytics}}', '<script src="/assets/js/analytics.js" defer></script>' if GA_ID else '')
                .replace('{{extra_head}}', f'<link rel="stylesheet" href="{meta["css"]}">' if meta.get('css') else '')
                .replace('{{content}}', body))
         out = render_icons(out)

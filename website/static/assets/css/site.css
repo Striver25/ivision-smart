@@ -219,3 +219,12 @@ p svg,a:not(.btn):not(.card):not(.brand):not(.wa-float) svg,.more svg,li svg{wid
 .hero .btn-ghost{color:#fff}
 .hero .note{color:var(--ink)}
 .steps{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+
+/* Cookie consent banner */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:720px;margin:0 auto;background:var(--midnight);color:var(--on-dark);
+  border:1px solid #1d3a66;border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.consent p{margin:0;flex:1 1 320px;font-size:.92rem;line-height:1.5}
+.consent a{color:#fff}
+.consent-btns{display:flex;gap:10px}
+.consent .btn{min-height:44px;padding:.55rem 1.1rem}
+.consent .btn-ghost{color:#fff}
