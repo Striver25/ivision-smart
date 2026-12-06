@@ -16,6 +16,7 @@ Also:
 - `brand/logo/*.svg`: master vector logos. Give printers and sign-makers SVG or PDF only.
 - `marketing/content-calendar.csv`: import it into Google Sheets to track posting.
 - `marketing/email-signature.html`: copy-paste signatures for Gmail and Outlook.
+- `marketing/social-media-setup-kit.html` → `dist/marketing/IVISION-Social-Media-Setup-Kit.pdf`: step-by-step setup for Instagram, Facebook, LinkedIn, WhatsApp Business, TikTok, X and YouTube (handles, bios, settings, first nine posts and captions). Run `python3 tools/make-social-kit.py --zip` to build the kit ZIP with images sorted by platform.
 - `marketing/staysuite-pack/`: the original **iVision StaySuite** marketing pack (logos, screenshots, website copy). The product page is live at https://www.i-visionsmart.com/staysuite/.
 - `website/public/`: the finished website, ready to upload.
 

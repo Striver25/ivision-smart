@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION — Social Media Setup Kit</title>
+<link rel="stylesheet" href="../shared/print.css">
+<style>
+.cover-band{position:absolute;left:0;right:0;bottom:0;height:9mm;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))}
+.paste{background:var(--mist);border:.3mm dashed #b7c6da;border-radius:var(--r-sm);padding:3mm 3.5mm;font-size:9.5pt;line-height:1.5;color:var(--ink);white-space:pre-line;margin:1mm 0 1.5mm}
+.cnt{float:right;font-size:7pt;color:var(--slate);font-weight:600}
+.plat{display:flex;align-items:center;gap:3mm;margin-bottom:3mm}
+.plat .dot{width:9mm;height:9mm;border-radius:2.5mm;background:var(--midnight);display:flex;align-items:center;justify-content:center;color:#fff;font:800 11pt var(--font-display)}
+.thumb{border-radius:2mm;border:.3mm solid var(--line);display:block;width:100%}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5mm;width:78mm}
+.grid9 div{position:relative}
+.grid9 img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:1mm}
+.grid9 b{position:absolute;left:1.2mm;top:1.2mm;background:var(--spark);color:var(--midnight);font:800 7pt var(--font-display);border-radius:1mm;padding:.4mm 1.4mm}
+table.t td.k{white-space:nowrap}
+.chk li{list-style:none;position:relative;padding-left:6mm;margin-bottom:1.5mm;font-size:9.3pt;color:var(--slate)}
+.chk{padding:0;margin:0}
+.chk li::before{content:"";position:absolute;left:0;top:1mm;width:3.2mm;height:3.2mm;border:.4mm solid var(--link);border-radius:.8mm}
+.chk li b{color:var(--ink)}
+.cap{font-size:8.6pt;line-height:1.45;color:var(--ink)}
+.cap .tags{color:var(--link)}
+</style>
+</head>
+<body data-root="../" data-foot="Social media setup kit">
+
+<!-- COVER -->
+<section class="page dark flush">
+  <img class="bg-eye" src="../brand/logo/ivision-mark-reversed.svg" alt="" style="top:60mm">
+  <div style="position:absolute;left:18mm;top:22mm"><img src="../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:17mm" alt="IVISION Smart Resources"></div>
+  <div style="position:absolute;left:18mm;right:18mm;top:115mm">
+    <div class="eyebrow">Social media setup kit</div>
+    <h1 style="font-size:40pt;line-height:1.05">Open the accounts.<br>Paste. Upload. <span style="color:var(--spark)">Launch.</span></h1>
+    <p class="muted" style="font-size:12.5pt;max-width:145mm">Everything needed to set up Instagram, Facebook, LinkedIn, WhatsApp Business, TikTok, X and YouTube for IVISION Smart Resources: names, bios, images, settings and the first nine posts.</p>
+  </div>
+  <div style="position:absolute;left:18mm;right:18mm;bottom:18mm" class="small muted">Images are in the folders that come with this guide, one folder per platform. All bio text is also in <b style="color:#fff">bios-copy-paste.txt</b>.</div>
+  <div class="cover-band"></div>
+</section>
+
+<!-- BEFORE YOU START -->
+<section class="page" data-sec="Before you start">
+  <div class="eyebrow">Step 1 · Before you start</div>
+  <h1>Set up once, safely</h1>
+  <ul class="chk">
+    <li><b>Use the business email</b> info@i-visionsmart.com to sign up everywhere, never a personal email.</li>
+    <li><b>Use one strong, different password per platform</b> and keep them in a password manager (for example Bitwarden or Google Password Manager).</li>
+    <li><b>Turn on two-factor authentication</b> on every account straight after creating it.</li>
+    <li><b>Two admins on everything:</b> Hamisu Bashiru and Khadijah Umar Abubakar, so the business never depends on one phone.</li>
+    <li><b>Create a Meta Business Suite account</b> (business.facebook.com) named <b>IVISION Smart Resources</b>, then connect Facebook, Instagram and WhatsApp to it. You'll post and reply to all three in one place.</li>
+    <li><b>Claim the same name everywhere today</b>, even on platforms you won't use yet, so nobody else takes it.</li>
+  </ul>
+  <h2>Names to use</h2>
+  <table class="t">
+    <tr><th>Platform</th><th>Username / handle</th><th>If taken, try</th></tr>
+    <tr><td>Instagram</td><td><b>@ivisionsmart</b></td><td>@ivisionsmart.ng · @ivision_smart</td></tr>
+    <tr><td>Facebook page</td><td><b>facebook.com/ivisionsmart</b></td><td>/ivisionsmartng</td></tr>
+    <tr><td>LinkedIn company</td><td><b>linkedin.com/company/ivisionsmart</b></td><td>/ivision-smart-resources</td></tr>
+    <tr><td>TikTok</td><td><b>@ivisionsmart</b></td><td>@ivisionsmart.ng</td></tr>
+    <tr><td>X (Twitter)</td><td><b>@ivisionsmart</b></td><td>@ivisionsmartng</td></tr>
+    <tr><td>YouTube</td><td><b>@ivisionsmart</b></td><td>@ivisionsmartresources</td></tr>
+    <tr><td>WhatsApp Business</td><td><b>0803 388 5969</b></td><td>(number, not a username)</td></tr>
+    <tr><td>Reserve for later</td><td><b>@ivisionstaysuite</b> (Instagram, Facebook)</td><td>@staysuiteng</td></tr>
+  </table>
+  <p class="small muted mt-s"><b style="color:var(--ink)">Display name on every platform:</b> IVISION Smart Resources. Use the same handle on all platforms if you can; if one is taken, use the same fallback everywhere.</p>
+  <h2>Profile picture: the same everywhere</h2>
+  <div class="grid g-1-2" style="align-items:center">
+    <img src="../dist/brand/png/avatar-navy-1080.png" style="width:34mm;border-radius:50%" alt="">
+    <p class="muted">Use <b style="color:var(--ink)">profile-photo-1080.png</b> (navy with the eye mark) on every platform. It is designed to stay clear inside the round crop. On LinkedIn, the square company logo slot uses the same file.</p>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="page" data-sec="Instagram">
+  <div class="plat"><span class="dot">IG</span><div><div class="eyebrow mb-0">Step 2</div><h1 class="mb-0">Instagram</h1></div></div>
+  <div class="grid g2">
+    <div>
+      <h3>Create</h3>
+      <ul class="chk">
+        <li>Sign up with info@i-visionsmart.com, username <b>@ivisionsmart</b></li>
+        <li>Settings › Account type › <b>Switch to professional › Business</b></li>
+        <li>Category: <b>Information Technology Company</b></li>
+        <li>Contact options: email, phone <b>0803 388 5969</b>, and <b>WhatsApp</b> button</li>
+        <li>Connect to the Facebook page (Accounts Centre)</li>
+        <li>Profile photo: <b>profile-photo-1080.png</b></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Name <span class="cnt">23 / 30</span></h3>
+      <div class="paste">IVISION Smart Resources</div>
+      <h3>Bio <span class="cnt">142 / 150</span></h3>
+      <div class="paste">Networks · Cybersecurity · Servers · Smart homes · CCTV · IoT
+Hotel software: iVision StaySuite
+Serving all of Nigeria
+Free consultation below</div>
+      <h3>Links</h3>
+      <div class="paste">https://www.i-visionsmart.com
+https://www.i-visionsmart.com/staysuite</div>
+    </div>
+  </div>
+  <h2>Story highlights</h2>
+  <p class="muted small">Create four highlights from stories. Use the profile photo as each cover to begin with.</p>
+  <table class="t">
+    <tr><th>Highlight</th><th>Put in it</th></tr>
+    <tr><td>Services</td><td>story-01-free-consultation, post-07 services overview</td></tr>
+    <tr><td>Projects</td><td>Real job photos (with client permission)</td></tr>
+    <tr><td>StaySuite</td><td>story-03-staysuite-demo, StaySuite posts</td></tr>
+    <tr><td>Security tips</td><td>story-02-been-hacked, post-03 quick wins</td></tr>
+  </table>
+  <div class="callout blue mt-m small">Instagram now shows profile grids in a taller 3:4 shape, which trims the sides of square posts. The first nine posts in this kit are supplied at 1080 × 1350 (4:5), Instagram's recommended portrait size, so they show almost whole in the grid. Upload them at full size and keep the 4:5 crop.</div>
+</section>
+
+<!-- FACEBOOK -->
+<section class="page" data-sec="Facebook">
+  <div class="plat"><span class="dot">f</span><div><div class="eyebrow mb-0">Step 3</div><h1 class="mb-0">Facebook page</h1></div></div>
+  <div class="grid g2">
+    <div>
+      <h3>Create</h3>
+      <ul class="chk">
+        <li>From a personal profile: Menu › <b>Pages › Create</b></li>
+        <li>Page name: <b>IVISION Smart Resources</b></li>
+        <li>Category: <b>Information Technology Company</b>; add <b>Computer Company</b></li>
+        <li>Username: <b>ivisionsmart</b></li>
+        <li>Profile picture: <b>profile-photo-1080.png</b></li>
+        <li>Cover photo: <b>facebook-cover-1640x624.png</b></li>
+        <li>Action button: <b>Send WhatsApp message</b> to 0803 388 5969</li>
+        <li>Add Khadijah as an admin: Settings › Page access</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Intro / bio <span class="cnt">99 / 101</span></h3>
+      <div class="paste">Networks, cybersecurity, servers, smart homes, CCTV and IoT across Nigeria. Built right, supported.</div>
+      <h3>Contact and details</h3>
+      <div class="paste">Website: https://www.i-visionsmart.com
+Email: info@i-visionsmart.com
+Phone / WhatsApp: 0803 388 5969
+Address: 2 Sokoto Close, Sokoto Road, Kaduna
+Service area: Nigeria</div>
+    </div>
+  </div>
+  <img src="../dist/marketing/social/facebook-cover-1640x624.png" class="thumb mt-s" alt="">
+  <h2>Messenger automatic replies</h2>
+  <p class="small muted">Inbox › Automations: turn on an <b style="color:var(--ink)">instant reply</b>:</p>
+  <div class="paste">Thank you for contacting IVISION Smart Resources. Please tell us your name, location and what you need. For a faster reply, WhatsApp us on 0803 388 5969.</div>
+</section>
+
+<!-- LINKEDIN -->
+<section class="page" data-sec="LinkedIn">
+  <div class="plat"><span class="dot">in</span><div><div class="eyebrow mb-0">Step 4</div><h1 class="mb-0">LinkedIn company page</h1></div></div>
+  <ul class="chk">
+    <li>From Hamisu's personal LinkedIn: <b>For Business › Create a Company Page › Company</b></li>
+    <li>Name: <b>IVISION Smart Resources</b> · URL: <b>linkedin.com/company/ivisionsmart</b> · Website: https://www.i-visionsmart.com</li>
+    <li>Industry: <b>IT Services and IT Consulting</b> · Company size: <b>2–10 employees</b> · Type: <b>Sole proprietorship</b> (a registered business name)</li>
+    <li>Logo: <b>profile-photo-1080.png</b> · Cover: <b>linkedin-cover-1128x191.png</b></li>
+    <li>Add Khadijah as a page admin; ask both of you to set IVISION Smart Resources as your current employer</li>
+  </ul>
+  <h3>Tagline <span class="cnt">109 / 120</span></h3>
+  <div class="paste">Networks, cybersecurity, servers, smart homes and IoT, plus iVision StaySuite hotel software. Across Nigeria.</div>
+  <h3>About (overview)</h3>
+  <div class="paste">IVISION Smart Resources designs, installs, secures and supports the technology that homes, businesses and institutions across Nigeria depend on: networks and Wi-Fi, cybersecurity, servers and cloud, CCTV and access control, smart homes and IoT monitoring.
+
+We survey before we quote, give itemised prices, build to recognised standards (TIA cabling, IEEE Wi-Fi, NIST Cybersecurity Framework 2.0) and hand over full documentation and passwords, so clients own their systems.
+
+We also make iVision StaySuite, hotel management software built in Nigeria: bookings, front desk, housekeeping, restaurants, stores, payroll and accounts in one system, running on the hotel's own server so it keeps working offline.
+
+CAC-registered business name BN 8903771. Free initial consultation: 0803 388 5969 · info@i-visionsmart.com</div>
+  <h3>Specialities (add each)</h3>
+  <div class="paste">Network installation · Wi-Fi · Structured cabling · Cybersecurity · Server administration · Microsoft 365 · Backup and disaster recovery · CCTV · Access control · Smart home · IoT · Hotel management software</div>
+  <img src="../dist/marketing/social/linkedin-cover-1128x191.png" class="thumb" alt="">
+</section>
+
+<!-- WHATSAPP -->
+<section class="page" data-sec="WhatsApp Business">
+  <div class="plat"><span class="dot">W</span><div><div class="eyebrow mb-0">Step 5 · Most important for sales</div><h1 class="mb-0">WhatsApp Business</h1></div></div>
+  <div class="grid g2">
+    <div>
+      <h3>Business profile</h3>
+      <ul class="chk">
+        <li>Install <b>WhatsApp Business</b> on the phone with 0803 388 5969</li>
+        <li>Name: <b>IVISION Smart Resources</b> · Category: <b>IT Services</b></li>
+        <li>Photo: <b>profile-photo-1080.png</b></li>
+        <li>Email: info@i-visionsmart.com · Website: https://www.i-visionsmart.com</li>
+        <li>Address: 2 Sokoto Close, Sokoto Road, Kaduna</li>
+        <li>Hours: as on the website (Mon–Fri 8:00–17:00, Sat by appointment). Change both if different</li>
+        <li>Connect to Meta Business Suite</li>
+      </ul>
+      <h3>About <span class="cnt">124 / 139</span></h3>
+      <div class="paste">Networks · Cybersecurity · Servers · Smart homes · CCTV · IoT · StaySuite hotel software. Across Nigeria. Free consultation.</div>
+      <h3>Labels</h3>
+      <div class="paste">New lead · Survey booked · Quote sent · Won · Lost · Client · Hotel (StaySuite)</div>
+    </div>
+    <div>
+      <h3>Greeting message</h3>
+      <div class="paste">Thank you for contacting IVISION Smart Resources. Please send your name, location and what you need, and we'll reply within business hours.</div>
+      <h3>Away message</h3>
+      <div class="paste">Thank you for your message. We're currently closed and will reply first thing during business hours. For a security emergency, call 0803 388 5969.</div>
+      <h3>Quick replies (type / to use)</h3>
+      <table class="t">
+        <tr><td class="k">/survey</td><td>We'd be happy to visit and assess your site. Which day and time suit you this week, and what is the address?</td></tr>
+        <tr><td class="k">/wifi</td><td>Our Wi-Fi health check tests coverage room by room and gives you a written fix list. How many floors or rooms?</td></tr>
+        <tr><td class="k">/cctv</td><td>How many entrances and areas do you want covered, and do you need phone viewing?</td></tr>
+        <tr><td class="k">/staysuite</td><td>iVision StaySuite runs the whole hotel in one system. See i-visionsmart.com/staysuite. Can we book a 30-minute demo with your room types?</td></tr>
+        <tr><td class="k">/location</td><td>We're at 2 Sokoto Close, Sokoto Road, Kaduna, and work across Nigeria.</td></tr>
+      </table>
+    </div>
+  </div>
+  <h3 class="mt-s">Catalogue (one item per service)</h3>
+  <p class="small muted">Networking and Wi-Fi · Cybersecurity check · Servers and backup · Smart home · CCTV and access control · IoT monitoring · Managed support · iVision StaySuite. Use the matching post image for each, no price, and the description from the website services page.</p>
+</section>
+
+<!-- TIKTOK, X, YOUTUBE -->
+<section class="page" data-sec="TikTok, X and YouTube">
+  <div class="eyebrow">Step 6 · Claim now, use later</div>
+  <h1>TikTok, X and YouTube</h1>
+  <p class="lead">Claim the names now so they're safe. Start posting on these once Instagram, Facebook and WhatsApp are running smoothly.</p>
+  <div class="grid g3">
+    <div class="card">
+      <h3>TikTok</h3>
+      <p>Business account · Category: <b style="color:var(--ink)">Science &amp; Technology</b> · Photo: profile-photo-1080.png</p>
+      <h4 class="mt-s">Bio <span class="cnt">78 / 80</span></h4>
+      <div class="paste" style="font-size:8.5pt">Networks · Security · Smart homes · CCTV
+Across Nigeria · WhatsApp 08033885969</div>
+      <p>Best for short install videos and quick tips.</p>
+    </div>
+    <div class="card">
+      <h3>X (Twitter)</h3>
+      <p>Photo: profile-photo-1080.png · Header: <b style="color:var(--ink)">x-header-1500x500.png</b> · Website: i-visionsmart.com</p>
+      <h4 class="mt-s">Bio <span class="cnt">150 / 160</span></h4>
+      <div class="paste" style="font-size:8.5pt">Networks, cybersecurity, servers, smart homes, CCTV &amp; IoT across Nigeria. Makers of iVision StaySuite hotel software. Free consultation: 0803 388 5969</div>
+    </div>
+    <div class="card">
+      <h3>YouTube</h3>
+      <p>Create a channel with a brand account · Handle @ivisionsmart · Photo: profile-photo-1080.png · Banner: <b style="color:var(--ink)">youtube-banner-2560x1440.png</b></p>
+      <h4 class="mt-s">Description</h4>
+      <p>Use the LinkedIn "About" text. Add links to the website and WhatsApp.</p>
+    </div>
+  </div>
+  <img src="../dist/marketing/social/x-header-1500x500.png" class="thumb mt-m" alt="">
+</section>
+
+<!-- FIRST 9 POSTS -->
+<section class="page" data-sec="First nine posts">
+  <div class="eyebrow">Step 7 · Launch content</div>
+  <h1>The first nine posts</h1>
+  <p class="lead">Post these nine on Instagram and Facebook on launch day, in the order shown, so the profile looks complete from day one. Then follow the 90-day content calendar.</p>
+  <div class="grid g2" style="grid-template-columns:80mm 1fr;align-items:start">
+    <div>
+      <div class="grid9">
+        <div><img src="../dist/marketing/social/first-9/09-post-08-staysuite-launch.png" alt=""><b>9</b></div>
+        <div><img src="../dist/marketing/social/first-9/08-post-01-brand-intro.png" alt=""><b>8</b></div>
+        <div><img src="../dist/marketing/social/first-9/07-post-07-services-portrait.png" alt=""><b>7</b></div>
+        <div><img src="../dist/marketing/social/first-9/06-post-05-internet-failover.png" alt=""><b>6</b></div>
+        <div><img src="../dist/marketing/social/first-9/05-post-03-security-quick-wins.png" alt=""><b>5</b></div>
+        <div><img src="../dist/marketing/social/first-9/04-post-04-smart-home-local.png" alt=""><b>4</b></div>
+        <div><img src="../dist/marketing/social/first-9/03-post-02-wifi-deadzones.png" alt=""><b>3</b></div>
+        <div><img src="../dist/marketing/social/first-9/02-post-06-how-we-work.png" alt=""><b>2</b></div>
+        <div><img src="../dist/marketing/social/first-9/01-post-09-staysuite-offline.png" alt=""><b>1</b></div>
+      </div>
+      <p class="xs muted mt-s">How the grid will look. Numbers show the posting order: post 1 first, post 9 last. The newest post appears top-left.</p>
+    </div>
+    <div>
+      <table class="t">
+        <tr><th>Order</th><th>File (in "first-9-posts")</th></tr>
+        <tr><td>1</td><td>01-post-09-staysuite-offline.png</td></tr>
+        <tr><td>2</td><td>02-post-06-how-we-work.png</td></tr>
+        <tr><td>3</td><td>03-post-02-wifi-deadzones.png</td></tr>
+        <tr><td>4</td><td>04-post-04-smart-home-local.png</td></tr>
+        <tr><td>5</td><td>05-post-03-security-quick-wins.png</td></tr>
+        <tr><td>6</td><td>06-post-05-internet-failover.png</td></tr>
+        <tr><td>7</td><td>07-post-07-services-portrait.png</td></tr>
+        <tr><td>8</td><td>08-post-01-brand-intro.png</td></tr>
+        <tr><td>9</td><td>09-post-08-staysuite-launch.png</td></tr>
+      </table>
+      <div class="callout small mt-s">Post them about 10 minutes apart. Add the captions on the next pages. On LinkedIn, post only 8 and 9 on launch day, then one a week.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTIONS 1 -->
+<section class="page" data-sec="Captions">
+  <div class="eyebrow">Captions for the first nine posts</div>
+  <h1>Copy and paste</h1>
+  <h3>1 · StaySuite works offline</h3>
+  <div class="paste cap">Internet down? Front desk still up. iVision StaySuite runs on a server inside your hotel, so check-ins, tills, kitchen screens and printers keep working, with backups copied off site every night. Book a demo: 0803 388 5969 · i-visionsmart.com/staysuite
+<span class="tags">#HotelSoftware #HotelManagement #Nigeria #IVISION</span></div>
+  <h3>2 · How we work</h3>
+  <div class="paste cap">Done properly. Every time. We survey before we quote, give you a written design and itemised price, install neatly, test everything, and hand over the documents and passwords. You own your system.
+<span class="tags">#ITServices #QualityWork #Nigeria #IVISION</span></div>
+  <h3>3 · Wi-Fi dead zones</h3>
+  <div class="paste cap">Wi-Fi strong in the parlour, dead in the bedroom? One router can't cover every floor. We survey your space and design coverage that reaches every room, with seamless roaming. Book a Wi-Fi health check on WhatsApp: 0803 388 5969
+<span class="tags">#WiFi #HomeNetwork #Nigeria #IVISION</span></div>
+  <h3>4 · Smart home that works offline</h3>
+  <div class="paste cap">A smart home should still work when NEPA takes light and the internet drops. We design local-first automation on backup power, so lights, locks, scenes and cameras keep running. Planning a new home? Talk to us before plastering.
+<span class="tags">#SmartHome #HomeAutomation #Nigeria #IVISION</span></div>
+  <h3>5 · Security quick wins</h3>
+  <div class="paste cap">5 quick wins to protect your business this week: 1. Two-step verification on email and banking. 2. Change default passwords on routers and cameras. 3. Guests and CCTV on a separate network. 4. An offline backup of important files. 5. Call to confirm before paying "new" bank details. Save this post.
+<span class="tags">#Cybersecurity #SmallBusiness #Nigeria #IVISION</span></div>
+</section>
+
+<!-- CAPTIONS 2 -->
+<section class="page" data-sec="Captions">
+  <h3>6 · Internet failover</h3>
+  <div class="paste cap">Internet down. Business still up. Two providers, automatic failover in seconds, and priority for calls and POS payments. No more "network is bad, come back later". Ask about dual-internet for your office, pharmacy, supermarket or clinic.
+<span class="tags">#BusinessContinuity #Networking #Nigeria #IVISION</span></div>
+  <h3>7 · What we do</h3>
+  <div class="paste cap">What we do: Networking and Wi-Fi. Cybersecurity. Servers and cloud. Smart homes. CCTV and access control. IoT monitoring. And our own hotel software, iVision StaySuite. One accountable partner for your whole connected system, anywhere in Nigeria.
+<span class="tags">#ITServices #Networking #SmartHome #Nigeria #IVISION</span></div>
+  <h3>8 · Meet IVISION</h3>
+  <div class="paste cap">Meet IVISION Smart Resources. We design, secure and support the networks, servers, CCTV and smart-home systems that homes and businesses across Nigeria rely on, designed properly, documented fully and supported after handover. Free consultation: WhatsApp 0803 388 5969 · i-visionsmart.com
+<span class="tags">#IVISION #ITSupport #Networking #Nigeria</span></div>
+  <h3>9 · Introducing iVision StaySuite</h3>
+  <div class="paste cap">Introducing iVision StaySuite: hotel management software made in Nigeria. Bookings, front desk, housekeeping, restaurants, stores, payroll and accounts in one system, priced in naira and running on your own server. See it at i-visionsmart.com/staysuite and book a 30-minute demo.
+<span class="tags">#HotelSoftware #Hospitality #Nigeria #IVISION</span></div>
+  <h2>Hashtag sets (rotate, 3–5 per post)</h2>
+  <table class="t">
+    <tr><td class="k">Brand</td><td>#IVISION #Nigeria</td></tr>
+    <tr><td class="k">Networks</td><td>#Networking #WiFi #ITSupport #ITServices #StructuredCabling</td></tr>
+    <tr><td class="k">Security</td><td>#Cybersecurity #CyberAwareness #CCTV #AccessControl</td></tr>
+    <tr><td class="k">Smart home</td><td>#SmartHome #HomeAutomation #Solar #IoT</td></tr>
+    <tr><td class="k">StaySuite</td><td>#HotelSoftware #HotelManagement #Hospitality</td></tr>
+  </table>
+</section>
+
+<!-- AFTER SETUP -->
+<section class="page" data-sec="After setup">
+  <div class="eyebrow">Step 8 · After setup</div>
+  <h1>Week one and beyond</h1>
+  <h2>Launch week checklist</h2>
+  <ul class="chk">
+    <li><b>Day 1:</b> all profiles complete; first nine posts live on Instagram and Facebook</li>
+    <li><b>Day 1:</b> send the page links to me so I can add them to the website footer and email signatures</li>
+    <li><b>Day 2:</b> invite your phone contacts to like the Facebook page; share the Instagram profile on your personal WhatsApp Status</li>
+    <li><b>Day 3:</b> post the first story (story-01-free-consultation) and pin post 8 (Meet IVISION) to the top of the profile</li>
+    <li><b>Day 4:</b> LinkedIn: Hamisu writes a short personal post announcing IVISION and StaySuite, and links the company page</li>
+    <li><b>Day 5:</b> start the content calendar: Monday, Wednesday and Friday posts</li>
+  </ul>
+  <h2>Every week</h2>
+  <table class="t">
+    <tr><td class="k">Daily</td><td>Reply to messages and comments within one business hour; one WhatsApp Status</td></tr>
+    <tr><td class="k">Mon · Wed · Fri</td><td>Post from the 90-day calendar (scheduled in Meta Business Suite)</td></tr>
+    <tr><td class="k">Weekly</td><td>One LinkedIn post (CEO); one Google Business Profile post; add real job photos</td></tr>
+    <tr><td class="k">Monthly</td><td>Send me screenshots of Instagram, Facebook and LinkedIn insights; I'll review them and plan the next month</td></tr>
+  </table>
+  <h2>Rules that protect the brand</h2>
+  <ul class="ticks">
+    <li>Photos of client premises only with permission; never show faces, screens, passwords, plates or house numbers without consent.</li>
+    <li>Reviews and testimonials only from real clients, in their own words, with written consent.</li>
+    <li>No buying followers or likes; no messaging people who haven't contacted you first.</li>
+    <li>Answer complaints politely in public once, then move the conversation to WhatsApp or a call.</li>
+  </ul>
+  <div class="callout blue mt-m">Need a new graphic, caption or reply? Ask, and it will be made in the same brand style.</div>
+</section>
+
+<script src="../shared/doc.js"></script>
+</body>
+</html>

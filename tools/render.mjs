@@ -31,6 +31,7 @@ const jobs = [
   { src: 'marketing/marketing-strategy.html',    out: 'marketing/IVISION-Digital-Marketing-Strategy.pdf', type: 'pdf' },
   { src: 'marketing/content-calendar.html',      out: 'marketing/IVISION-Content-Calendar-90-days.pdf', type: 'pdf' },
   { src: 'marketing/seo-google-setup.html',      out: 'marketing/IVISION-SEO-and-Google-Setup.pdf', type: 'pdf' },
+  { src: 'marketing/social-media-setup-kit.html', out: 'marketing/IVISION-Social-Media-Setup-Kit.pdf', type: 'pdf' },
   { src: 'marketing/social/social-templates.html', out: 'marketing/social', type: 'png', sel: '[data-name]', scale: 1 },
 ];
 
