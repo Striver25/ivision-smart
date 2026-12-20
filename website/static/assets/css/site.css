@@ -228,3 +228,9 @@ p svg,a:not(.btn):not(.card):not(.brand):not(.wa-float) svg,.more svg,li svg{wid
 .consent-btns{display:flex;gap:10px}
 .consent .btn{min-height:44px;padding:.55rem 1.1rem}
 .consent .btn-ghost{color:#fff}
+
+/* Google review buttons */
+.review-btn{margin-top:1.1rem;color:#fff;border-color:#2a4470;min-height:44px;padding:.55rem 1rem;font-size:.92rem}
+.review-btn svg,.review-box .btn svg{width:18px;height:18px;color:#FBBC04}
+.review-box{background:#fff;border:1px solid var(--line)}
+.review-box .btn svg{color:var(--midnight)}

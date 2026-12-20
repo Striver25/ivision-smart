@@ -22,6 +22,9 @@ import json, re, shutil, datetime, pathlib, html
 SITE = 'https://www.i-visionsmart.com'
 # Google Analytics 4 Measurement ID (e.g. 'G-ABC123XYZ9'). Leave empty to switch analytics off.
 GA_ID = ''
+# Google Business Profile review link (from Business Profile > Ask for reviews), e.g. 'https://g.page/r/XXXX/review'.
+# When set: /review redirects to it, and review buttons appear in the footer and on the contact page.
+REVIEW_URL = ''
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, STATIC, OUT = ROOT / 'src', ROOT / 'static', ROOT / 'public'
 
@@ -97,6 +100,12 @@ CTA = '''<section>
   </div>
 </section>'''
 
+STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>'
+REVIEW_FOOTER = f'<a class="btn btn-ghost review-btn" href="/review" rel="noopener">{STAR} Review us on Google</a>'
+REVIEW_BLOCK = f'''<div class="panel mt-2 review-box"><h3>Happy with our work?</h3>
+        <p class="muted">A short Google review helps other homes and businesses find a partner they can trust. It takes under a minute.</p>
+        <a class="btn btn-primary" href="/review" rel="noopener">{STAR} Review us on Google</a></div>'''
+
 def page_hero(crumb, eyebrow, title, lead):
     return f'''<section class="hero page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {crumb}</nav>
@@ -156,9 +165,12 @@ def build():
                .replace('{{jsonld}}', '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld))
                .replace('{{robots}}', meta.get('robots', 'index,follow'))
                .replace('{{ga}}', GA_ID)
+
                .replace('{{analytics}}', '<script src="/assets/js/analytics.js" defer></script>' if GA_ID else '')
                .replace('{{extra_head}}', f'<link rel="stylesheet" href="{meta["css"]}">' if meta.get('css') else '')
                .replace('{{content}}', body))
+        out = (out.replace('{{review_footer}}', REVIEW_FOOTER if REVIEW_URL else '')
+                  .replace('{{review_block}}', REVIEW_BLOCK if REVIEW_URL else ''))
         out = render_icons(out)
         dest = OUT / path.strip('/') / 'index.html' if path.endswith('/') else OUT / path.lstrip('/')
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -170,6 +182,17 @@ def build():
     sm += [f'  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>' for p, pr in urls]
     sm.append('</urlset>')
     (OUT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
+    if REVIEW_URL:
+        rd = OUT / '_redirects'
+        rd.write_text((rd.read_text() if rd.exists() else '') + f'/review {REVIEW_URL} 302\n/review/ {REVIEW_URL} 302\n', encoding='utf-8')
+        # Fallback that works on any host: a tiny page that forwards to the review form
+        (OUT / 'review').mkdir(exist_ok=True)
+        (OUT / 'review' / 'index.html').write_text(f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Review IVISION Smart Resources on Google</title><meta http-equiv="refresh" content="0;url={html.escape(REVIEW_URL)}">
+<link rel="stylesheet" href="/assets/css/site.css"></head><body><main class="wrap" style="padding:64px 16px">
+<h1 style="font-size:1.6rem">Taking you to Google reviews…</h1>
+<p><a class="btn btn-primary" href="{html.escape(REVIEW_URL)}">Open the review form</a></p></main></body></html>''', encoding='utf-8')
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
     print('sitemap', len(urls), 'urls')
 

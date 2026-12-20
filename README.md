@@ -61,6 +61,7 @@ Run `node tools/render.mjs profile` (or `stationery`, `social`, …) to render o
 - **Live:** https://www.i-visionsmart.com (also https://i-visionsmart.com). It is hosted on **Cloudflare Workers static assets**, connected to this GitHub repo. Every push to `main` rebuilds and redeploys automatically: the build command is `python3 website/build.py` and the deploy command is `npx wrangler deploy`. `wrangler.jsonc` holds the config, including both custom domains.
 - **Other hosts:** you can also upload the contents of `website/public/` (including `.htaccess`) to a cPanel host's `public_html`.
 - **Analytics:** Google Analytics 4 with a consent banner. Nothing loads until a visitor accepts. To switch it on, set `GA_ID` in `website/build.py`. Tracked events: `whatsapp_click`, `phone_click`, `email_click`, `staysuite_demo_click`, `generate_lead` (enquiry form).
+- **Google reviews:** set `REVIEW_URL` in `website/build.py` to the Business Profile review link. This creates the short link i-visionsmart.com/review and shows "Review us on Google" buttons in the footer and on the contact page. Hidden while empty.
 - **Edit:** change files in `website/src/pages/`, then run `python3 website/build.py`.
 
 ## Before printing or publishing
