@@ -37,6 +37,9 @@
   // Enquiry form: sends a pre-filled message by WhatsApp (default) or email. No data is stored on this website.
   var form = document.getElementById('enquiry');
   if (form) {
+    // Pre-select the service when linked as /contact/?service=staysuite
+    var want = new URLSearchParams(location.search).get('service');
+    if (want === 'staysuite' && form.service) form.service.value = 'iVision StaySuite (hotel software)';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(form);
