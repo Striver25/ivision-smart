@@ -79,6 +79,7 @@ BUSINESS_LD = {
     "areaServed": {"@type": "Country", "name": "Nigeria"},
     "founder": {"@type": "Person", "name": "Hamisu Bashiru", "jobTitle": "CEO / Managing Director"},
     "identifier": {"@type": "PropertyValue", "propertyID": "CAC Business Name Registration", "value": "BN 8903771"},
+    "sameAs": ["https://www.facebook.com/profile.php?id=61596993516653"],
     "knowsAbout": ["Computer networking", "Cybersecurity", "Server administration", "Smart home automation", "Internet of Things", "CCTV", "Access control"],
 }
 
