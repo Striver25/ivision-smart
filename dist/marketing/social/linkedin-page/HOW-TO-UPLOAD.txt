@@ -1,0 +1,19 @@
+IVISION · LINKEDIN LOGO, COMPANY COVER AND PERSONAL BANNER
+==========================================================
+All images are made at double size so they stay sharp on modern screens.
+
+COMPANY PAGE (from Hamisu's LinkedIn: Me > your company page > Edit page)
+  Logo:   Page info > Logo > upload linkedin-company-logo-800.png (LinkedIn shows it as a rounded square).
+  Cover:  Header > Cover image > upload linkedin-company-cover-2256x382.png. Do not reposition; Save.
+  Tagline and About text are in the Social Media Setup Kit (bios-copy-paste.txt).
+
+PERSONAL PROFILES (Hamisu, Khadijah and future staff)
+  Background photo: on your profile, tap the pencil on the banner > Upload photo >
+  linkedin-personal-banner-3168x792.png. Do not reposition; Apply / Save.
+  Profile photo: use your own clear, friendly headshot (not the logo). Plain background, good light.
+  Headline suggestions:
+    Hamisu:   CEO / Managing Director at IVISION Smart Resources · Networks, cybersecurity, smart homes & StaySuite hotel software
+    Khadijah: General Manager at IVISION Smart Resources · Operations & client service · Networks, security, smart homes, StaySuite
+  Experience: add IVISION Smart Resources as your current position so the company logo shows on your profile.
+
+PREVIEW-*.png only show how the pages will look. Do not upload them.
