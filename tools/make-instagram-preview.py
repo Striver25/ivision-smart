@@ -27,7 +27,7 @@ cell_w = (W - 4) // 3; cell_h = round(cell_w * 4 / 3)
 grid_rows = 4
 H = 900 + grid_rows * (cell_h + 2)
 pv = Image.new('RGB', (W, H), (255, 255, 255)); dr = ImageDraw.Draw(pv)
-dr.text((40, 40), 'ivisionsmart', fill=(0, 0, 0), font=bold)
+dr.text((40, 40), 'ivisionsmartresources.232', fill=(0, 0, 0), font=bold)
 av = circle(Image.open(d / 'instagram-profile-1080.png'), 230, 6); pv.paste(av, (40, 110), av)
 for x, (n, l) in zip((380, 600, 820), (('9', 'posts'), ('—', 'followers'), ('—', 'following'))):
     dr.text((x, 170), n, fill=(0, 0, 0), font=bold); dr.text((x, 210), l, fill=(0, 0, 0), font=reg)
