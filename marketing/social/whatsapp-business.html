@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION WhatsApp Business: cover, catalogue images and QR poster</title>
+<link rel="stylesheet" href="../../shared/tokens.css">
+<style>
+/* Exported by tools/render.mjs (job: whatsapp-business).
+   Cover 1600x900: WhatsApp does not publish an exact crop, so everything important is in the centre band (x 200-1400, y 200-700).
+   Catalogue images 1080x1080 (square). Poster: separate print page (whatsapp-qr-poster.html). */
+body{margin:0;padding:30px;background:#7d8796;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;font-family:var(--font-body)}
+[data-name]{position:relative;overflow:hidden;flex:none;color:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 70% 30%,#174a8a 0%,rgba(23,74,138,0) 62%),var(--midnight)}
+.gridl{position:absolute;inset:0;background-image:linear-gradient(rgba(25,194,242,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(25,194,242,.05) 1px,transparent 1px);background-size:56px 56px}
+.band{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))}
+.ey{font:600 30px/1.2 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.h{font:800 92px/1.04 var(--font-display);letter-spacing:-.015em;margin:0}
+.h span{color:var(--spark)}
+.p{font:400 38px/1.4 var(--font-body);color:var(--on-dark);margin:0}
+/* catalogue card */
+.cat{width:1080px;height:1080px}
+.cat .ico{position:absolute;left:90px;top:100px;width:170px;height:170px;border-radius:40px;background:var(--signal);display:flex;align-items:center;justify-content:center}
+.cat .ico.o{background:var(--spark)}
+.cat .ico svg{width:98px;height:98px}
+.cat .t{position:absolute;left:90px;right:90px;top:330px}
+.cat ul{list-style:none;padding:0;margin:54px 0 0;display:flex;flex-direction:column;gap:30px}
+.cat li{position:relative;padding-left:54px;font:500 46px/1.3 var(--font-body);color:#E6EEF8}
+.cat li::before{content:"";position:absolute;left:0;top:18px;width:24px;height:24px;border-radius:6px;background:var(--spark)}
+.cat .foot{position:absolute;left:90px;right:90px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font:600 30px/1 var(--font-body);color:var(--on-dark)}
+.cat .foot img{height:64px}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER 1600x900 (profile photo sits over the bottom centre: keep it clear) ============ -->
+<div data-name="whatsapp-cover-1600x900" style="width:1600px;height:900px">
+  <div class="bg" style="background:radial-gradient(1000px 650px at 50% 35%,#174a8a 0%,rgba(23,74,138,0) 65%),var(--midnight)"></div><div class="gridl"></div>
+  <svg style="position:absolute;inset:0" viewBox="0 0 1600 900" fill="none" aria-hidden="true">
+    <g stroke="#1e3a62" stroke-width="2"><path d="M0 640 L260 520 L420 600 M1600 640 L1340 520 L1180 600 M60 180 L170 280 M1540 180 L1430 280"/></g>
+    <g fill="#0D2547" stroke="#2b4d80" stroke-width="2"><rect x="230" y="490" width="64" height="48" rx="11"/><rect x="1306" y="490" width="64" height="48" rx="11"/><rect x="140" y="276" width="64" height="48" rx="11"/><rect x="1396" y="276" width="64" height="48" rx="11"/></g>
+    <g stroke="#19C2F2" stroke-width="3" stroke-linecap="round"><path d="M248 506h28v6h-28zM248 518h28v6h-28"/><path d="M1338 503c-7 0-10 3-10 3v9c0 7 10 11 10 11s10-4 10-11v-9s-3-3-10-3z"/><path d="M160 312 172 302l12 10v12H160z"/><path d="M1416 304a13 13 0 0 1 26 0M1421 310a8 8 0 0 1 16 0"/></g>
+  </svg>
+  <div style="position:absolute;left:0;right:0;top:120px;text-align:center">
+    <div class="ey">IVISION Smart Resources · Across Nigeria</div>
+    <p class="h" style="margin-top:24px;font-size:100px">Connected. Secured.<br><span>Supported.</span></p>
+    <p class="p" style="margin-top:28px;font-size:36px">Networks · Security · Servers · Smart homes · CCTV · StaySuite</p>
+  </div>
+  <div class="band" style="height:12px"></div>
+</div>
+
+<template id="cat">
+  <div class="bg"></div><div class="gridl"></div>
+  <div class="ico {{o}}">{{icon}}</div>
+  <div class="t"><p class="h" style="font-size:90px">{{title}}</p><ul>{{items}}</ul></div>
+  <div class="foot"><img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" alt=""><span>Ask for a quote</span></div>
+  <div class="band" style="height:16px"></div>
+</template>
+<div id="cats" style="display:contents"></div>
+
+<script>
+var S = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
+var C = [
+  ['01-networking-wifi', '', S + '<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>',
+   'Networking &amp; Wi-Fi', ['Wi-Fi in every room', 'Structured cabling and racks', 'Dual-internet failover', 'VPN between branches']],
+  ['02-cybersecurity', '', S + '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+   'Cybersecurity', ['Business security check', 'Firewalls and safe Wi-Fi', 'Email and fraud protection', 'Staff awareness training']],
+  ['03-servers-backup', '', S + '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>',
+   'Servers, cloud &amp; backup', ['Windows Server and Linux', 'Microsoft 365, Google Workspace', 'Automatic, tested backups', 'Monitoring and patching']],
+  ['04-smart-home', '', S + '<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>',
+   'Smart home', ['Lighting and scenes', 'AC and energy control', 'Smart locks, doorbells, gates', 'Works without internet']],
+  ['05-cctv-access-control', '', S + '<path d="M3 7h11l4-3v12l-4-3H3z"/><circle cx="8.5" cy="10" r="2"/></svg>',
+   'CCTV &amp; access control', ['IP cameras with phone viewing', 'Night vision at gates', 'Card, PIN and face access', 'Staff attendance']],
+  ['06-iot-monitoring', '', S + '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+   'IoT monitoring', ['Solar and inverter', 'Cold rooms and fridges', 'Water tank levels', 'Alerts to your phone']],
+  ['07-managed-support', '', S + '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+   'Managed support', ['Monthly plans', 'Helpdesk by WhatsApp', 'Monitoring and updates', 'Agreed response times']],
+  ['08-staysuite-hotel-software', 'o', S + '<path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-5h6v5M8 10h.01M12 10h.01M16 10h.01"/></svg>',
+   'iVision StaySuite', ['Hotel management software', 'Bookings to payroll, one system', 'Works offline, priced in naira', 'Book a 30-minute demo']],
+];
+var tpl = document.getElementById('cat').innerHTML, out = '';
+C.forEach(function (c) {
+  out += '<div class="cat" data-name="catalogue-' + c[0] + '">' + tpl.replace('{{o}}', c[1]).replace('{{icon}}', c[2]).replace('{{title}}', c[3])
+    .replace('{{items}}', c[4].map(function (x) { return '<li>' + x + '</li>'; }).join('')) + '</div>';
+});
+document.getElementById('cats').innerHTML = out;
+</script>
+</body>
+</html>

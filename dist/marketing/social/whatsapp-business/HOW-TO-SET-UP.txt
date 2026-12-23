@@ -1,0 +1,34 @@
+IVISION · WHATSAPP BUSINESS PROFILE KIT
+=======================================
+In the WhatsApp Business app: Settings (or ⋮) > Business tools > Business profile.
+
+PROFILE PHOTO
+  Tap the photo > choose whatsapp-profile-photo-1080.png. Keep it centred.
+
+COVER PHOTO
+  Tap the cover area at the top of the business profile > choose whatsapp-cover-1600x900.png.
+  If the app lets you adjust it, keep it centred: the text sits in the upper middle, clear of your photo.
+  (WhatsApp does not publish an exact cover size; this design keeps everything important in the centre.)
+
+PROFILE DETAILS (text is in bios-copy-paste.txt of the Social Media Setup Kit)
+  Category: IT Services · About · Description · Address: 2 Sokoto Close, Sokoto Road, Kaduna
+  Hours: Mon–Fri 8:00–17:00, Sat by appointment · Email: info@i-visionsmart.com · Website: https://www.i-visionsmart.com
+
+CATALOGUE
+  Business tools > Catalogue > Add new item. For each image below: name, short description,
+  no price, link https://www.i-visionsmart.com (or /staysuite for StaySuite).
+    catalogue-01-networking-wifi.png          Networking & Wi-Fi
+    catalogue-02-cybersecurity.png            Cybersecurity
+    catalogue-03-servers-backup.png           Servers, cloud & backup
+    catalogue-04-smart-home.png               Smart home
+    catalogue-05-cctv-access-control.png      CCTV & access control
+    catalogue-06-iot-monitoring.png           IoT monitoring
+    catalogue-07-managed-support.png          Managed support
+    catalogue-08-staysuite-hotel-software.png iVision StaySuite   (link: https://www.i-visionsmart.com/staysuite)
+
+QR POSTER
+  IVISION-WhatsApp-QR-Poster-A5.pdf: print (A5, 250–300 gsm, matt lamination) for the office,
+  vehicle and job sites. whatsapp-qr-poster-A5.png is the same at 300 dpi for sharing.
+  Scanning the code opens a WhatsApp chat with 0803 388 5969.
+
+PREVIEW-whatsapp-profile.png only shows how the profile will look. Do not upload it.
