@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION advert video</title>
+<link rel="stylesheet" href="../../shared/tokens.css">
+<style>
+/* Frame-accurate advert videos. Open as ad.html?ad=brand|failover|staysuite&fmt=feed|reel
+   tools/render-video.mjs calls window.seek(t) for every frame and records it. */
+*{box-sizing:border-box;margin:0}
+html,body{background:#000}
+#stage{position:relative;overflow:hidden;width:1080px;height:1350px;background:var(--midnight);color:#fff;font-family:var(--font-body)}
+.reel #stage{height:1920px}
+.bg{position:absolute;inset:0;background:radial-gradient(1100px 800px at 85% 5%,#14417a 0%,transparent 60%),var(--midnight)}
+.gridl{position:absolute;inset:0;background-image:linear-gradient(rgba(25,194,242,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(25,194,242,.06) 1px,transparent 1px);background-size:60px 60px}
+.band{position:absolute;left:0;right:0;bottom:0;height:18px;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))}
+.eyebg{position:absolute;right:-180px;top:160px;width:900px;opacity:.08}
+.scene{position:absolute;inset:0;padding:110px 90px;display:flex;flex-direction:column;justify-content:center}
+.reel .scene{padding:160px 90px}
+[data-in]{opacity:0;will-change:transform,opacity}
+.h{font:800 96px/1.03 var(--font-display);letter-spacing:-.015em}
+.h.m{font-size:78px}.h.s{font-size:64px}
+.o{color:var(--spark)}
+.c{color:var(--cyan)}
+.ey{font:600 30px/1.2 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.p{font:400 38px/1.4 var(--font-body);color:var(--on-dark)}
+.list{display:flex;flex-direction:column;gap:22px;margin-top:40px}
+.item{display:flex;align-items:center;gap:26px;font:600 46px/1.2 var(--font-body)}
+.item i{flex:none;width:64px;height:64px;border-radius:18px;background:var(--signal);display:flex;align-items:center;justify-content:center}
+.item i svg{width:36px;height:36px}
+.item.or i{background:var(--spark)}
+.pill{display:inline-flex;align-items:center;gap:18px;background:var(--spark);color:var(--midnight);font:800 46px/1 var(--font-display);padding:30px 44px;border-radius:24px}
+.pill svg{width:48px;height:48px}
+.logo{height:110px}
+.lock{display:flex;align-items:center;gap:36px}
+.lock img{height:96px}
+.lock span{font:700 76px/1 var(--font-display);padding-left:36px;border-left:4px solid rgba(255,255,255,.3)}
+.center{align-items:center;text-align:center}
+.box{background:var(--navy);border:3px solid #24467a;border-radius:26px;padding:26px 30px;font:700 40px/1.2 var(--font-display);text-align:center}
+.box small{display:block;font:500 28px/1.3 var(--font-body);color:var(--on-dark);margin-top:8px}
+.wire{position:absolute;background:var(--cyan);border-radius:4px}
+.shot{border-radius:26px;overflow:hidden;border:3px solid #24467a;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.shot img{display:block;width:100%}
+.phone{border-radius:56px;border:14px solid #06101f;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.phone img{display:block;width:100%}
+.foot{position:absolute;left:90px;right:90px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font:600 32px/1 var(--font-body);color:var(--on-dark)}
+.reel .foot{bottom:110px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div><div class="gridl"></div>
+  <img class="eyebg" src="../../brand/logo/ivision-mark-reversed.svg" alt="">
+  <div id="ad"></div>
+  <div class="band"></div>
+</div>
+
+<template id="brand">
+  <!-- 0-3.4 s: logo -->
+  <div class="scene center" data-out="3.0,.4">
+    <img src="../../brand/logo/ivision-mark-reversed.svg" style="width:420px" data-in="0.2,.9" data-fx="zoom">
+    <img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" class="logo" style="height:120px;margin-top:40px" data-in="1.0,.8" data-fx="up">
+  </div>
+  <!-- 3.4-7.4 s: tagline -->
+  <div class="scene" data-in="3.2,.3" data-out="7.0,.4">
+    <p class="h" style="font-size:130px" data-in="3.4,.6" data-fx="left">Connected.</p>
+    <p class="h" style="font-size:130px" data-in="4.3,.6" data-fx="left">Secured.</p>
+    <p class="h o" style="font-size:130px" data-in="5.2,.6" data-fx="left">Supported.</p>
+  </div>
+  <!-- 7.4-13.4 s: services -->
+  <div class="scene" data-in="7.2,.3" data-out="13.0,.4">
+    <p class="ey" data-in="7.4,.5" data-fx="up">One partner for</p>
+    <div class="list">
+      <div class="item" data-in="7.9,.5" data-fx="left"><i>{{network}}</i>Networks &amp; Wi-Fi</div>
+      <div class="item" data-in="8.5,.5" data-fx="left"><i>{{shield}}</i>Cybersecurity</div>
+      <div class="item" data-in="9.1,.5" data-fx="left"><i>{{server}}</i>Servers &amp; cloud</div>
+      <div class="item" data-in="9.7,.5" data-fx="left"><i>{{home}}</i>Smart homes</div>
+      <div class="item" data-in="10.3,.5" data-fx="left"><i>{{camera}}</i>CCTV &amp; access control</div>
+      <div class="item or" data-in="10.9,.5" data-fx="left"><i>{{hotel}}</i>StaySuite hotel software</div>
+    </div>
+  </div>
+  <!-- 13.4-17.4 s: how we work -->
+  <div class="scene" data-in="13.2,.3" data-out="17.0,.4">
+    <p class="h m" data-in="13.4,.6" data-fx="up">Done properly.<br><span class="o">Every time.</span></p>
+    <div class="list">
+      <div class="item" style="font-size:40px" data-in="14.2,.5" data-fx="left"><i>{{check}}</i>Site survey before we quote</div>
+      <div class="item" data-in="14.8,.5" data-fx="left"><i>{{check}}</i>Built to international standards</div>
+      <div class="item" data-in="15.4,.5" data-fx="left"><i>{{check}}</i>Full handover documents</div>
+    </div>
+  </div>
+  <!-- 17.4-20 s: call to action -->
+  <div class="scene center" data-in="17.2,.4">
+    <img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:110px" data-in="17.4,.6" data-fx="zoom">
+    <p class="h m" style="margin-top:60px" data-in="17.8,.6" data-fx="up">Free consultation</p>
+    <p class="p" style="margin-top:14px" data-in="18.1,.6" data-fx="up">Homes · Businesses · Institutions · Across Nigeria</p>
+    <div style="margin-top:56px" data-in="18.4,.6" data-fx="zoom"><span class="pill">{{wa}} 0803 388 5969</span></div>
+    <p class="p" style="margin-top:36px;color:#fff;font-weight:600" data-in="18.7,.6" data-fx="up">www.i-visionsmart.com</p>
+  </div>
+</template>
+
+<template id="failover">
+  <div class="scene" data-out="5.6,.4">
+    <p class="h" style="font-size:132px" data-in="0.3,.6" data-fx="zoom">Internet<br>down?</p>
+    <p class="h o" style="font-size:132px;margin-top:20px" data-in="2.0,.6" data-fx="left">Business<br>still up.</p>
+  </div>
+  <!-- diagram 6-11 s -->
+  <div class="scene" data-in="5.8,.4" data-out="11.2,.4" style="justify-content:flex-start;padding-top:150px">
+    <p class="ey" data-in="6.0,.5" data-fx="up">Dual-internet failover</p>
+    <div style="position:relative;height:900px;margin-top:40px">
+      <div class="box" style="position:absolute;left:0;top:0;width:400px" data-in="6.3,.5" data-fx="up">Fibre<small>main internet</small></div>
+      <div class="box" style="position:absolute;right:0;top:0;width:400px" data-in="6.5,.5" data-fx="up">LTE / 5G<small>backup internet</small></div>
+      <div class="box" style="position:absolute;left:0;top:0;width:400px;border-color:#E5484D;background:#3a1220" data-in="8.0,.4" data-fx="fade">Fibre<small style="color:#ffb3b6">FAULT</small></div>
+      <div class="wire" style="left:196px;top:168px;width:8px;height:120px" data-in="6.8,.4" data-fx="fade" data-out="8.0,.3"></div>
+      <div class="wire" style="right:196px;top:168px;width:8px;height:120px;background:var(--spark)" data-in="8.4,.4" data-fx="fade"></div>
+      <div class="box" style="position:absolute;left:190px;right:190px;top:290px;background:var(--signal);border-color:var(--signal)" data-in="6.8,.5" data-fx="zoom">Firewall<small style="color:#fff">switches in seconds</small></div>
+      <div class="wire" style="left:536px;top:450px;width:8px;height:110px" data-in="7.1,.4" data-fx="fade"></div>
+      <div class="box" style="position:absolute;left:120px;right:120px;top:560px" data-in="7.2,.5" data-fx="up">Your office<small>calls · email · POS payments</small></div>
+      <p class="h s o" style="position:absolute;left:0;right:0;top:770px;text-align:center" data-in="8.8,.6" data-fx="zoom">Still online ✓</p>
+    </div>
+  </div>
+  <div class="scene center" data-in="11.4,.4">
+    <p class="h m" data-in="11.6,.6" data-fx="up">No more “network is bad, come back later”.</p>
+    <p class="p" style="margin-top:28px" data-in="12.0,.6" data-fx="up">For offices, pharmacies, supermarkets and clinics across Nigeria</p>
+    <div style="margin-top:56px" data-in="12.4,.6" data-fx="zoom"><span class="pill">{{wa}} 0803 388 5969</span></div>
+    <img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:90px;margin-top:60px" data-in="12.8,.6" data-fx="up">
+  </div>
+</template>
+
+<template id="staysuite">
+  <div class="scene center" data-out="3.4,.4">
+    <div class="lock" data-in="0.2,.8" data-fx="zoom"><img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" alt=""><span>StaySuite</span></div>
+    <p class="ey" style="margin-top:50px" data-in="1.0,.6" data-fx="up">Hotel management software</p>
+    <p class="ey" style="margin-top:14px;color:var(--spark)" data-in="1.3,.6" data-fx="up">Made in Nigeria</p>
+  </div>
+  <div class="scene" data-in="3.6,.4" data-out="7.2,.4">
+    <p class="h" style="font-size:112px" data-in="3.8,.6" data-fx="left">Run the whole hotel from <span class="o">one system.</span></p>
+    <p class="p" style="margin-top:30px" data-in="4.8,.6" data-fx="up">Bookings · Front desk · Restaurants · Stores · Payroll · Accounts</p>
+  </div>
+  <div class="scene" data-in="7.4,.4" data-out="12.0,.4" style="justify-content:flex-start;padding-top:150px">
+    <p class="ey" data-in="7.6,.5" data-fx="up">Front desk, live</p>
+    <div class="shot" style="margin-top:40px" data-in="7.8,.8" data-fx="up"><img src="../../website/static/assets/staysuite/today.jpg" alt=""></div>
+    <div class="shot" style="margin-top:36px" data-in="9.4,.8" data-fx="up"><img src="../../website/static/assets/staysuite/room-map.jpg" alt=""></div>
+  </div>
+  <div class="scene" data-in="12.2,.4" data-out="16.4,.4">
+    <div style="display:flex;gap:56px;align-items:center">
+      <div class="phone" style="width:340px;flex:none" data-in="12.4,.8" data-fx="up"><img src="../../website/static/assets/staysuite/guest-app-phone.jpg" alt=""></div>
+      <div class="list" style="margin:0;gap:28px">
+        <div class="item" style="font-size:40px" data-in="13.0,.5" data-fx="left"><i>{{check}}</i>Works offline</div>
+        <div class="item" style="font-size:40px" data-in="13.6,.5" data-fx="left"><i>{{check}}</i>Naira, VAT, PAYE</div>
+        <div class="item" data-in="14.2,.5" data-fx="left"><i>{{check}}</i>Guest app by QR</div>
+        <div class="item or" style="font-size:40px" data-in="14.8,.5" data-fx="left"><i>{{check}}</i>Every sale tied to a shift</div>
+      </div>
+    </div>
+  </div>
+  <div class="scene center" data-in="16.6,.4">
+    <div class="lock" data-in="16.8,.6" data-fx="zoom"><img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" alt="" style="height:80px"><span style="font-size:62px">StaySuite</span></div>
+    <p class="h m" style="margin-top:60px" data-in="17.2,.6" data-fx="up">Book a 30-minute demo</p>
+    <p class="p" style="margin-top:14px" data-in="17.5,.6" data-fx="up">with your own room types and prices</p>
+    <div style="margin-top:50px" data-in="17.8,.6" data-fx="zoom"><span class="pill">{{wa}} 0803 388 5969</span></div>
+    <p class="p" style="margin-top:34px;color:#fff;font-weight:600" data-in="18.1,.6" data-fx="up">i-visionsmart.com/staysuite</p>
+  </div>
+</template>
+
+<script>
+var Q = new URLSearchParams(location.search);
+var AD = Q.get('ad') || 'brand', FMT = Q.get('fmt') || 'feed';
+if (FMT === 'reel') document.body.className = 'reel';
+var S = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
+var ICONS = {
+  network: S + '<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>',
+  shield: S + '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  server: S + '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>',
+  home: S + '<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>',
+  camera: S + '<path d="M3 7h11l4-3v12l-4-3H3z"/><circle cx="8.5" cy="10" r="2"/></svg>',
+  hotel: S + '<path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-5h6v5M8 10h.01M12 10h.01M16 10h.01"/></svg>',
+  check: S + '<path d="m5 12 5 5L20 7"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6a11.8 11.8 0 0 0 5.7 1.5c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.5z"/></svg>'
+};
+var html = document.getElementById(AD).innerHTML.replace(/\{\{(\w+)\}\}/g, function (_, k) { return ICONS[k]; });
+document.getElementById('ad').innerHTML = html;
+window.DURATION = { brand: 20, failover: 15, staysuite: 20 }[AD];
+
+var els = [].slice.call(document.querySelectorAll('#ad [data-in], #ad [data-out]'));
+function ease(x) { x = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - x, 3); }
+window.seek = function (t) {
+  els.forEach(function (el) {
+    var o = 1, tx = 0, ty = 0, sc = 1;
+    if (el.dataset.in) {
+      var a = el.dataset.in.split(','), k = ease((t - +a[0]) / +a[1]), fx = el.dataset.fx || 'fade';
+      o = k;
+      if (fx === 'up') ty = (1 - k) * 60;
+      if (fx === 'left') tx = (1 - k) * -80;
+      if (fx === 'zoom') sc = 0.85 + 0.15 * k;
+    }
+    if (el.dataset.out) {
+      var b = el.dataset.out.split(','), j = ease((t - +b[0]) / +b[1]);
+      o *= 1 - j; ty -= j * 30;
+    }
+    el.style.opacity = o;
+    el.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')';
+  });
+  // slow drift on the background eye
+  document.querySelector('.eyebg').style.transform = 'translateY(' + (-t * 6) + 'px) rotate(' + (t * 0.6) + 'deg)';
+};
+window.seek(0);
+</script>
+</body>
+</html>
