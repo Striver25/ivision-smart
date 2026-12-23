@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION Facebook page cover and profile picture</title>
+<link rel="stylesheet" href="../../shared/tokens.css">
+<style>
+/* Exported by tools/render.mjs (job: facebook-page). Cover 1640x924:
+   - phones show (almost) all of it (16:9)
+   - computers show the middle band, y 150-774 (1640x624)
+   - the profile picture overlaps the bottom-left on computers: keep x<560, y>640 clear */
+body{margin:0;padding:30px;background:#7d8796;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;font-family:var(--font-body)}
+[data-name]{position:relative;overflow:hidden;flex:none;color:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 700px at 78% 30%,#174a8a 0%,rgba(23,74,138,0) 62%),radial-gradient(700px 500px at 0% 100%,#0d2a52 0%,rgba(13,42,82,0) 70%),var(--midnight)}
+.gridl{position:absolute;inset:0;background-image:linear-gradient(rgba(25,194,242,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(25,194,242,.05) 1px,transparent 1px);background-size:56px 56px}
+.band{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))}
+.ey{font:600 25px/1.2 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.h{font:800 92px/1.02 var(--font-display);letter-spacing:-.015em;margin:0}
+.h span{color:var(--spark)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;max-width:860px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1.5px solid #2a4c80;background:rgba(13,37,71,.7);font:600 20px/1 var(--font-body);color:#E6EEF8}
+.chip svg{width:24px;height:24px;flex:none}
+.chip.o{border-color:rgba(255,122,26,.6)}
+.contact{display:flex;align-items:center;gap:18px;font:600 26px/1 var(--font-body);color:#fff}
+.contact .wa{display:inline-flex;align-items:center;gap:12px;background:var(--spark);color:var(--midnight);font:800 28px/1 var(--font-display);padding:16px 24px;border-radius:14px}
+.contact .wa svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER 1640 x 924 ===================== -->
+<div data-name="facebook-cover-1640x924" style="width:1640px;height:924px">
+  <div class="bg"></div><div class="gridl"></div>
+
+  <!-- artwork: the IVISION eye as a connected network (right) -->
+  <svg style="position:absolute;left:990px;top:168px;width:600px" viewBox="0 0 440 380" fill="none" aria-hidden="true">
+    <defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#19C2F2"/><stop offset="1" stop-color="#0A7CF2"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#19C2F2" stop-opacity=".28"/><stop offset="1" stop-color="#19C2F2" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="220" cy="190" r="185" fill="url(#glow)"/>
+    <g stroke="#1e3a62" stroke-width="1.5">
+      <path d="M220 190 L70 70 M220 190 L370 70 M220 190 L60 300 M220 190 L380 300 M220 190 L220 30 M220 190 L220 350"/>
+      <circle cx="220" cy="190" r="150" stroke-dasharray="4 8"/><circle cx="220" cy="190" r="100"/>
+    </g>
+    <path d="M60 190 C120 90 320 90 380 190 C320 290 120 290 60 190 Z" stroke="url(#hg)" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M98 190 H160 M280 190 H342" stroke="#19C2F2" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="98" cy="190" r="10" fill="#19C2F2"/><circle cx="342" cy="190" r="10" fill="#19C2F2"/>
+    <circle cx="220" cy="190" r="44" stroke="#fff" stroke-width="12"/><circle cx="220" cy="190" r="17" fill="#FF7A1A"/>
+    <g fill="#0D2547" stroke="#2b4d80" stroke-width="1.5">
+      <rect x="40" y="46" width="60" height="44" rx="10"/><rect x="340" y="46" width="60" height="44" rx="10"/>
+      <rect x="30" y="278" width="60" height="44" rx="10"/><rect x="350" y="278" width="60" height="44" rx="10"/>
+      <rect x="190" y="2" width="60" height="44" rx="10"/><rect x="190" y="334" width="60" height="44" rx="10"/>
+    </g>
+    <g stroke="#19C2F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M58 60h24v7H58zM58 72h24v7H58z"/>
+      <path d="M370 56c-6 0-9 3-9 3v8c0 6 9 10 9 10s9-4 9-10v-8s-3-3-9-3z"/>
+      <path d="M48 300 60 291l12 9v12H48z"/>
+      <path d="M368 296a12 12 0 0 1 24 0M372 301a7 7 0 0 1 16 0M380 307h.01"/>
+      <path d="M208 16h24l-4 6h-16zM214 26h12"/>
+      <path d="M206 346h20l8-6v12l-8-6M210 350h8"/>
+    </g>
+  </svg>
+
+  <!-- message (left), inside the band computers show, clear of the profile picture -->
+  <div style="position:absolute;left:120px;top:236px;width:880px">
+    <div class="ey">IVISION Smart Resources · Across Nigeria</div>
+    <p class="h" style="margin-top:18px;font-size:80px">Connected. Secured.<br><span>Supported.</span></p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#19C2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>Networks &amp; Wi-Fi</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#19C2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Cybersecurity</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#19C2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>Servers &amp; cloud</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#19C2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>Smart homes</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#19C2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11l4-3v12l-4-3H3z"/></svg>CCTV &amp; access</span>
+      <span class="chip o"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-5h6v5"/></svg>StaySuite hotel software</span>
+    </div>
+  </div>
+
+  <!-- contact (right, under the artwork) -->
+  <div class="contact" style="position:absolute;right:120px;top:668px">
+    <span class="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6a11.8 11.8 0 0 0 5.7 1.5c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.5z"/></svg>0803 388 5969</span>
+    <span>i-visionsmart.com</span>
+  </div>
+  <div class="band" style="height:12px"></div>
+</div>
+
+<!-- ===================== PROFILE PICTURE 1080 x 1080 (circle crop) ===================== -->
+<div data-name="facebook-profile-1080" style="width:1080px;height:1080px">
+  <div style="position:absolute;inset:0;background:radial-gradient(620px 620px at 50% 42%,#174a8a 0%,#0D2547 55%,#0A1B34 100%)"></div>
+  <!-- thin brand ring just inside the circle Facebook shows -->
+  <svg style="position:absolute;inset:0" viewBox="0 0 1080 1080" aria-hidden="true">
+    <defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19C2F2"/><stop offset=".6" stop-color="#0A7CF2"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+    <circle cx="540" cy="540" r="488" fill="none" stroke="url(#ring)" stroke-width="14"/>
+  </svg>
+  <img src="../../brand/logo/ivision-mark-reversed.svg" style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:640px" alt="">
+  <div style="position:absolute;left:0;right:0;top:700px;text-align:center;font:800 86px/1 var(--font-display);letter-spacing:.02em"><span style="color:var(--signal)">I</span>VISION</div>
+  <div style="position:absolute;left:0;right:0;top:806px;text-align:center;font:600 30px/1 var(--font-body);letter-spacing:.42em;color:var(--on-dark);padding-left:.42em">SMART RESOURCES</div>
+</div>
+
+<!-- Alternative: mark only (clearest at very small sizes, e.g. comments) -->
+<div data-name="facebook-profile-1080-mark-only" style="width:1080px;height:1080px">
+  <div style="position:absolute;inset:0;background:radial-gradient(620px 620px at 50% 50%,#174a8a 0%,#0D2547 55%,#0A1B34 100%)"></div>
+  <svg style="position:absolute;inset:0" viewBox="0 0 1080 1080" aria-hidden="true">
+    <defs><linearGradient id="ring2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19C2F2"/><stop offset=".6" stop-color="#0A7CF2"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+    <circle cx="540" cy="540" r="488" fill="none" stroke="url(#ring2)" stroke-width="14"/>
+  </svg>
+  <img src="../../brand/logo/ivision-mark-reversed.svg" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px" alt="">
+</div>
+</body>
+</html>

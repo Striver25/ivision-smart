@@ -1,0 +1,22 @@
+IVISION · FACEBOOK PAGE COVER AND PROFILE PICTURE
+================================================
+Page: https://www.facebook.com/profile.php?id=61596993516653
+
+UPLOAD (phone or computer)
+  Profile picture
+    1. Open the page > tap the profile picture > Upload / Choose profile picture.
+    2. Choose facebook-profile-1080.png.
+    3. Keep it centred and do not zoom in. Save.
+    (facebook-profile-1080-mark-only.png is an alternative without the name, clearest at very small sizes.)
+
+  Cover photo
+    1. Open the page > Edit cover photo > Upload photo.
+    2. Choose facebook-cover-1640x924.png.
+    3. Do not drag it up or down: the design is already centred for computers and phones. Save changes.
+
+  The PREVIEW-*.png files only show how the page will look. Do not upload them.
+
+ALSO
+  * Instagram, WhatsApp Business, LinkedIn: use the same profile picture for a consistent brand.
+  * After uploading, add a short description to the cover photo post:
+    "IVISION Smart Resources: networks, cybersecurity, servers, smart homes, CCTV and StaySuite hotel software across Nigeria. WhatsApp 0803 388 5969 · i-visionsmart.com"
