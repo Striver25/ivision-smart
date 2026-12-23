@@ -1,0 +1,35 @@
+IVISION · INSTAGRAM PROFILE PICTURE, HIGHLIGHTS AND GRID BANNER
+================================================================
+Instagram has no cover photo. The top of a profile is the profile picture, the Story Highlights row
+and the post grid, so this kit gives all three a matching design.
+
+1. PROFILE PICTURE
+   Edit profile > Edit picture > choose instagram-profile-1080.png. Keep it centred, do not zoom.
+
+2. GRID BANNER (works like a cover photo across the top of the grid)
+   Post the three tiles as three separate posts, IN THIS ORDER, a minute apart:
+     first  grid-banner-tile-3-of-3.png
+     second grid-banner-tile-2-of-3.png
+     third  grid-banner-tile-1-of-3.png
+   When uploading, keep the 4:5 size (do not crop to square).
+   Then pin all three: on each post tap ... > Pin to your profile. Pin tile 3 first, then 2, then 1,
+   so they sit 1-2-3 from left to right. (Instagram allows three pinned posts.)
+   Captions:
+     Tile 1: Connected. Secured. Supported. IVISION Smart Resources, across Nigeria. #IVISION #Nigeria
+     Tile 2: Designed properly. Documented. Supported. #IVISION #ITServices
+     Tile 3: Networks, cybersecurity, servers, smart homes, CCTV and StaySuite hotel software.
+             Free consultation: WhatsApp 0803 388 5969 · i-visionsmart.com #IVISION #Nigeria
+   Check the profile: if the order looks wrong, unpin and re-pin in the order above.
+
+3. STORY HIGHLIGHTS
+   For each highlight: post a story (any relevant image), then tap Highlight > New, name it, and
+   Edit cover > choose the matching file:
+     Services       highlight-1-services.png
+     Projects       highlight-2-projects.png
+     StaySuite      highlight-3-staysuite.png
+     Security tips  highlight-4-security-tips.png
+     Contact        highlight-5-contact.png
+   Good first stories: story-01-free-consultation (Services, Contact), story-03-staysuite-demo (StaySuite),
+   story-02-been-hacked (Security tips), real job photos with permission (Projects).
+
+PREVIEW-instagram-profile.png only shows how the finished profile will look. Do not upload it.

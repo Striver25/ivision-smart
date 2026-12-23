@@ -33,6 +33,7 @@ const jobs = [
   { src: 'marketing/seo-google-setup.html',      out: 'marketing/IVISION-SEO-and-Google-Setup.pdf', type: 'pdf' },
   { src: 'marketing/social-media-setup-kit.html', out: 'marketing/IVISION-Social-Media-Setup-Kit.pdf', type: 'pdf' },
   { src: 'marketing/social/facebook-page.html', out: 'marketing/social/facebook-page', type: 'png', sel: '[data-name]', scale: 1 },
+  { src: 'marketing/social/instagram-profile.html', out: 'marketing/social/instagram-profile', type: 'png', sel: '[data-name]', scale: 1 },
   { src: 'marketing/social/social-templates.html', out: 'marketing/social', type: 'png', sel: '[data-name]', scale: 1 },
 ];
 
