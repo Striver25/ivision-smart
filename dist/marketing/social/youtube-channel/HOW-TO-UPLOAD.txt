@@ -1,0 +1,28 @@
+IVISION · YOUTUBE CHANNEL BANNER, PROFILE PICTURE, WATERMARK AND THUMBNAIL
+=========================================================================
+Open YouTube Studio (studio.youtube.com) > Customisation > Branding.
+
+  Picture:        Upload youtube-profile-800.png (shown as a circle). Done/Publish.
+  Banner image:   Upload youtube-banner-2560x1440.png. YouTube shows the TV, computer and phone views:
+                  keep the default crop (do not resize the box). Publish.
+  Video watermark: Upload youtube-watermark-150.png. Display: Entire video. It appears bottom-right
+                  on your videos and lets viewers subscribe with one tap.
+
+  Then Customisation > Basic info:
+    Name: IVISION Smart Resources
+    Handle: try @ivisionsmart, else @ivisionsmartresources (match Instagram where you can)
+    Description: Networks, cybersecurity, servers, smart homes, CCTV and IoT across Nigeria, plus
+      iVision StaySuite hotel management software. How-tos, project walk-throughs and security tips.
+      Free consultation: WhatsApp 0803 388 5969 · info@i-visionsmart.com
+    Links: Website https://www.i-visionsmart.com · WhatsApp https://wa.me/2348033885969 ·
+      Facebook, Instagram and LinkedIn (links in bios-copy-paste.txt / the website footer)
+
+THUMBNAILS
+  youtube-thumbnail-template-1280x720.png is an example layout: an orange topic label, a short bold
+  headline (max 5 words) and the IVISION eye. Keep the bottom-right corner clear (YouTube shows the
+  video length there). Ask Claude for a thumbnail for each new video, or edit the text in
+  marketing/social/youtube-channel.html.
+
+FIRST VIDEOS: upload the six advert videos (use the -feed versions; the -reels versions can go up as Shorts).
+
+PREVIEW-youtube-channel.png only shows how the channel looks on TV, computer and phone. Do not upload it.

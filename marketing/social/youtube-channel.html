@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IVISION YouTube banner, profile picture, watermark and thumbnail</title>
+<link rel="stylesheet" href="../../shared/tokens.css">
+<style>
+/* Exported by tools/render.mjs (job: youtube-channel).
+   Banner 2560x1440. TVs show all of it; computers show the middle strip 2560x423 (y 508-931);
+   phones show only the centre 1546x423 (x 507-2053, y 508-931). All text and logos sit inside
+   YouTube's minimum safe area, 1235x338 (x 662-1897, y 551-889). */
+body{margin:0;padding:30px;background:transparent;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;font-family:var(--font-body)}
+[data-name]{position:relative;overflow:hidden;flex:none;color:#fff}
+.gridl{position:absolute;inset:0;background-image:linear-gradient(rgba(25,194,242,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(25,194,242,.05) 1px,transparent 1px);background-size:64px 64px}
+.ey{font:600 30px/1.2 var(--font-body);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
+.h{font:800 104px/1.02 var(--font-display);letter-spacing:-.015em;margin:0}
+.h span{color:var(--spark)}
+.chips{display:flex;gap:12px;flex-wrap:nowrap}
+.chip{padding:10px 18px;border-radius:999px;border:1.5px solid #2a4c80;background:rgba(13,37,71,.75);font:600 24px/1 var(--font-body);color:#E6EEF8;white-space:nowrap}
+.chip.o{border-color:rgba(255,122,26,.65)}
+</style>
+</head>
+<body>
+
+<!-- ============ BANNER 2560x1440 ============ -->
+<div data-name="youtube-banner-2560x1440" style="width:2560px;height:1440px">
+  <div style="position:absolute;inset:0;background:radial-gradient(1500px 900px at 50% 50%,#174a8a 0%,rgba(23,74,138,0) 62%),var(--midnight)"></div>
+  <div class="gridl"></div>
+  <!-- decorative network, extends to the edges for TVs -->
+  <svg style="position:absolute;inset:0" viewBox="0 0 2560 1440" fill="none" aria-hidden="true">
+    <g stroke="#1e3a62" stroke-width="2">
+      <path d="M0 300 L420 520 L560 720 L300 1000 L0 1180 M2560 300 L2140 520 L2000 720 L2260 1000 L2560 1180"/>
+      <path d="M420 520 L180 160 M2140 520 L2380 160 M300 1000 L520 1320 M2260 1000 L2040 1320"/>
+    </g>
+    <g fill="#0D2547" stroke="#2b4d80" stroke-width="2">
+      <rect x="388" y="496" width="64" height="48" rx="11"/><rect x="2108" y="496" width="64" height="48" rx="11"/>
+      <rect x="268" y="976" width="64" height="48" rx="11"/><rect x="2228" y="976" width="64" height="48" rx="11"/>
+      <rect x="148" y="136" width="64" height="48" rx="11"/><rect x="2348" y="136" width="64" height="48" rx="11"/>
+      <rect x="488" y="1296" width="64" height="48" rx="11"/><rect x="2008" y="1296" width="64" height="48" rx="11"/>
+    </g>
+    <g fill="#19C2F2"><circle cx="560" cy="720" r="8"/><circle cx="2000" cy="720" r="8"/></g>
+    <g stroke="#19C2F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M406 512h28v6h-28zM406 524h28v6h-28z"/><path d="M2140 509c-7 0-10 3-10 3v9c0 7 10 11 10 11s10-4 10-11v-9s-3-3-10-3z"/>
+      <path d="M288 1010 300 1000l12 10v12H288z"/><path d="M2247 1002a13 13 0 0 1 26 0M2252 1008a8 8 0 0 1 16 0"/>
+    </g>
+  </svg>
+  <!-- safe-area content -->
+  <img src="../../brand/logo/ivision-mark-reversed.svg" style="position:absolute;left:680px;top:585px;width:330px" alt="">
+  <div style="position:absolute;left:1060px;top:574px;width:840px">
+    <div class="ey">IVISION Smart Resources</div>
+    <p class="h" style="margin-top:14px;font-size:78px">Connected. Secured.<br><span>Supported.</span></p>
+    <div class="chips" style="margin-top:22px"><span class="chip">Networks</span><span class="chip">Security</span><span class="chip">Smart homes</span><span class="chip">CCTV</span><span class="chip o">StaySuite</span></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:18px;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))"></div>
+</div>
+
+<!-- ============ PROFILE PICTURE 800x800 (circle) ============ -->
+<div data-name="youtube-profile-800" style="width:800px;height:800px">
+  <div style="position:absolute;inset:0;background:radial-gradient(460px 460px at 50% 50%,#174a8a 0%,#0D2547 55%,#0A1B34 100%)"></div>
+  <svg style="position:absolute;inset:0" viewBox="0 0 800 800" aria-hidden="true">
+    <defs><linearGradient id="yr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19C2F2"/><stop offset=".6" stop-color="#0A7CF2"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+    <circle cx="400" cy="400" r="370" fill="none" stroke="url(#yr)" stroke-width="12"/>
+  </svg>
+  <img src="../../brand/logo/ivision-mark-reversed.svg" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:580px" alt="">
+</div>
+
+<!-- ============ VIDEO WATERMARK 150x150 (transparent) ============ -->
+<div data-name="youtube-watermark-150" data-transparent style="width:150px;height:150px;background:transparent">
+  <div style="position:absolute;inset:8px;border-radius:50%;background:rgba(10,27,52,.85);border:4px solid #19C2F2"></div>
+  <img src="../../brand/logo/ivision-mark-reversed.svg" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px" alt="">
+</div>
+
+<!-- ============ THUMBNAIL TEMPLATE 1280x720 (edit the headline per video) ============ -->
+<div data-name="youtube-thumbnail-template-1280x720" style="width:1280px;height:720px">
+  <div style="position:absolute;inset:0;background:radial-gradient(800px 600px at 78% 45%,#174a8a 0%,rgba(23,74,138,0) 62%),var(--midnight)"></div>
+  <div class="gridl"></div>
+  <img src="../../brand/logo/ivision-mark-reversed.svg" style="position:absolute;right:70px;top:190px;width:400px;opacity:.95" alt="">
+  <div style="position:absolute;left:70px;top:70px"><img src="../../brand/logo/ivision-logo-horizontal-reversed.svg" style="height:64px" alt=""></div>
+  <div style="position:absolute;left:70px;top:200px;width:720px">
+    <div style="display:inline-block;background:var(--spark);color:var(--midnight);font:800 30px/1 var(--font-display);padding:12px 20px;border-radius:10px">NETWORKING</div>
+    <p class="h" style="margin-top:26px;font-size:96px">Wi-Fi in <span>every</span> room</p>
+  </div>
+  <div style="position:absolute;right:30px;bottom:30px;width:180px;height:60px"></div><!-- keep clear: YouTube shows the video length here -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--cyan),var(--signal) 65%,var(--spark))"></div>
+</div>
+</body>
+</html>

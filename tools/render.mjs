@@ -37,6 +37,7 @@ const jobs = [
   { src: 'marketing/social/linkedin-page.html', out: 'marketing/social/linkedin-page', type: 'png', sel: '[data-name]', scale: 1 },
   { src: 'marketing/social/whatsapp-business.html', out: 'marketing/social/whatsapp-business', type: 'png', sel: '[data-name]', scale: 1 },
   { src: 'stationery/whatsapp-qr-poster.html', out: 'stationery/IVISION-WhatsApp-QR-Poster-A5.pdf', type: 'pdf' },
+  { src: 'marketing/social/youtube-channel.html', out: 'marketing/social/youtube-channel', type: 'png', sel: '[data-name]', scale: 1 },
   { src: 'marketing/social/social-templates.html', out: 'marketing/social', type: 'png', sel: '[data-name]', scale: 1 },
 ];
 
